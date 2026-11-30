@@ -1,6 +1,8 @@
 import { useMap } from '@vis.gl/react-google-maps';
 import { useEffect, useMemo } from 'react';
+import CapitalMapPin from '../../../../../components/app-map-pins/capital-map-pin';
 import CountryMapPin from '../../../../../components/app-map-pins/country-map-pin';
+import { MapPriority } from '../../../../../constants/geo/map-priority';
 import { MapZoom } from '../../../../../constants/geo/map-zoom';
 import { useExploreFilters } from '../../../../../hooks/filters/useExploreFilters';
 import {
@@ -10,6 +12,7 @@ import {
   getContinentStrokeWeight,
 } from '../../../../../mappers/geo/map-colors-mapper';
 import { useAppArgsSelector, useAppSelector } from '../../../../../store';
+import { getCapitalsByContinentIdSelector } from '../../../../../store/selectors/city-selector';
 import { getContinentByCodeSelector } from '../../../../../store/selectors/continent-selector';
 import { getCountriesByContinentIdSelector } from '../../../../../store/selectors/country-selector';
 import { useAppTheme } from '../../../../../theme/hooks/useAppTheme';
@@ -24,7 +27,7 @@ function LayerContinentCountries({ continent }: { continent: Continent }) {
   const countries = useAppArgsSelector(getCountriesByContinentIdSelector, continent.id);
 
   const countriesByPlaceId = useMemo(() => new Map(countries.map(c => [c.googleId, c])), [countries]);
-  const countriesByPriority = useMemo(() => [...countries].sort((a, b) => b.area - a.area), [countries]);
+  const countriesByPriority = useMemo(() => [...countries].sort((a, b) => a.area - b.area), [countries]);
 
   useEffect(() => {
     if (!map) {
@@ -92,15 +95,35 @@ function LayerContinentCountries({ continent }: { continent: Continent }) {
     <>
       {countriesByPriority.map((country, index) => (
         <CountryMapPin
-          key={country.id}
+          key={country.code}
           id={country.id}
           code={country.code}
           name={country.name}
           continentCode={continent.code}
-          priority={countriesByPriority.length - index}
+          priority={MapPriority.country + index}
           placeId={country.googleId}
           position={{ lat: country.centerLat, lng: country.centerLng }}
           onClick={() => onCountryClick(country)}
+        />
+      ))}
+    </>
+  );
+}
+
+function LayerContinentCapitals({ continent }: { continent: Continent }) {
+  const capitals = useAppArgsSelector(getCapitalsByContinentIdSelector, continent.id);
+
+  const capitalsByPriority = useMemo(() => [...capitals].sort((a, b) => a.population - b.population), [capitals]);
+
+  return (
+    <>
+      {capitalsByPriority.map((city, index) => (
+        <CapitalMapPin
+          key={city.id}
+          name={city.name}
+          continentCode={continent.code}
+          priority={MapPriority.capital + index}
+          position={{ lat: city.pointLat, lng: city.pointLng }}
         />
       ))}
     </>
@@ -111,7 +134,12 @@ function LayerContinent() {
   const { filters } = useExploreFilters();
   const continent = useAppSelector(getContinentByCodeSelector(filters.selectedContinent));
 
-  return <>{continent && <LayerContinentCountries continent={continent} />}</>;
+  return (
+    <>
+      {continent && <LayerContinentCountries continent={continent} />}
+      {continent && <LayerContinentCapitals continent={continent} />}
+    </>
+  );
 }
 
 export default LayerContinent;

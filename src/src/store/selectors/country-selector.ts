@@ -10,6 +10,10 @@ export const getCountriesSelector = (state: RootState) => countrySelector.select
 export const getCountryByIdSelector = (id: number) => (state: RootState) => countrySelector.selectById(state, id);
 export const getCountriesTotalSelector = (state: RootState) => countrySelector.selectTotal(state);
 
+export const getCountryLoadingSelector = (state: RootState) => countryState(state).loading;
+export const getCountryErrorSelector = (state: RootState) => countryState(state).error;
+export const getCountryCountSelector = (state: RootState) => countryState(state).count;
+
 export const getCountriesByContinentIdSelector = createSelector(
   [getCountriesSelector, (_: RootState, continentId: number) => continentId],
   (countries, continentId) => countries.filter(c => c.continentId === continentId),
@@ -32,7 +36,3 @@ export const getContinentsByCountryPlaceIdSelector = createSelector(
     );
   },
 );
-
-export const getCountryLoadingSelector = (state: RootState) => countryState(state).loading;
-export const getCountryErrorSelector = (state: RootState) => countryState(state).error;
-export const getCountryCountSelector = (state: RootState) => countryState(state).count;

@@ -8,7 +8,9 @@ import { WORLD_BOUNDS } from '../../constants/geo/map-bounds';
 import { WORLD_CENTER } from '../../constants/geo/map-centers';
 import { MapZoom } from '../../constants/geo/map-zoom';
 import { useExploreFilters } from '../../hooks/filters/useExploreFilters';
-import { useAppDispatch } from '../../store';
+import { useAppDispatch, useAppSelector } from '../../store';
+import { getCountryByCodeSelector } from '../../store/selectors/country-selector';
+import { fetchAllCapitals, fetchCountryCities } from '../../store/thunks/city-thunks';
 import { fetchAllContinents } from '../../store/thunks/continent-thunks';
 import { fetchAllCountries } from '../../store/thunks/country-thunks';
 import MapBreadcrumbs from '../map-explore/map-breadcrumbs';
@@ -20,11 +22,19 @@ function MapExplore() {
   const { filters } = useExploreFilters();
   const dispatch = useAppDispatch();
   const mapId = filters.mapStyle === 'Administrative' ? getGoogleMapsMapIdAdmin() : getGoogleMapsMapId();
+  const countryId = useAppSelector(getCountryByCodeSelector(filters.selectedCountry))?.id;
 
   useEffect(() => {
     void dispatch(fetchAllContinents());
     void dispatch(fetchAllCountries());
+    void dispatch(fetchAllCapitals());
   }, [dispatch]);
+
+  useEffect(() => {
+    if (countryId) {
+      void dispatch(fetchCountryCities(countryId));
+    }
+  }, [dispatch, countryId]);
 
   const [zoom, setZoom] = useState<number>(MapZoom.default);
 

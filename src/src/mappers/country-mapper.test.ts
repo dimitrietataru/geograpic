@@ -12,12 +12,12 @@ const romania: Country = {
   area: 238397,
   population: 19000000,
   googleId: 'ChI..',
-  boundaryN: 48.27,
-  boundaryS: 43.62,
-  boundaryE: 29.76,
-  boundaryW: 20.26,
-  centerLat: 45.94,
-  centerLng: 24.97,
+  boundaryN: 48.265,
+  boundaryS: 43.619,
+  boundaryW: 20.261,
+  boundaryE: 29.716,
+  centerLat: 45.9425,
+  centerLng: 24.9892,
 };
 
 describe('mapCountry', () => {

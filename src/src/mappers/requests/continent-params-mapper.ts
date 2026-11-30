@@ -21,7 +21,7 @@ const mapQueryParams = (request: ContinentQueryRequest): URLSearchParams => {
   }
 
   if (request.filter?.code) {
-    params.set('code', toString(request.filter?.name));
+    params.set('code', toString(request.filter?.code));
   }
 
   if (request.filter?.name) {
