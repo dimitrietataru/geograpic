@@ -2,6 +2,7 @@ import { ControlPosition } from '@vis.gl/react-google-maps';
 import { useExploreFilters } from '../../../../hooks/filters/useExploreFilters';
 import MapCursorPositionControl from '../../controls/map-cursor-position-control';
 import MapDebugControl from '../../controls/map-debug-control';
+import MapZoomControl from '../../controls/map-zoom-control';
 import LayerContinent from './layer-continent';
 import LayerCountry from './layer-country';
 import LayerCountryDebug from './layer-country/LayerCountryDebug';
@@ -18,6 +19,7 @@ function AdministrativeLayer() {
 
       <MapDebugControl position={ControlPosition.RIGHT_BOTTOM} />
       {filters.debug && <MapCursorPositionControl position={ControlPosition.BOTTOM_LEFT} />}
+      {filters.debug && <MapZoomControl position={ControlPosition.BOTTOM_LEFT} />}
       {filters.debug && filters.mapType === 'Country' && <LayerCountryDebug />}
     </>
   );

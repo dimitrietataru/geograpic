@@ -10,6 +10,7 @@ const en = {
       administrative: 'Administrative',
     },
     debug: 'Debug',
+    zoom: 'Zoom',
   },
 } as const;
 

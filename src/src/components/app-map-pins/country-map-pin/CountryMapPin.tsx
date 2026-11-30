@@ -1,17 +1,22 @@
 import { Box, Chip } from '@mui/material';
 import { AdvancedMarker, CollisionBehavior } from '@vis.gl/react-google-maps';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { getContinentFillColor, getContinentStrokeColor } from '../../../mappers/geo/map-colors-mapper';
 import type { CountryMapPinProps } from './types';
+import { MapPriority } from '../../../constants/geo/map-priority';
 
 function CountryMapPin(props: CountryMapPinProps) {
   const [isHovered, setIsHovered] = useState(false);
 
+  const { lat, lng } = props.position;
+  const position = useMemo(() => ({ lat, lng }), [lat, lng]);
+
   return (
     <AdvancedMarker
-      position={props.position}
+      position={position}
       collisionBehavior={CollisionBehavior.OPTIONAL_AND_HIDES_LOWER_PRIORITY}
-      zIndex={isHovered ? 1000 : props.priority}
+      zIndex={isHovered ? MapPriority.hoveredCountry : props.priority}
+      // zIndex={props.priority}
       onClick={props.onClick}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}

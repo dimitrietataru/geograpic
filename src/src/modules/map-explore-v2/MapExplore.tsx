@@ -57,7 +57,7 @@ function MapExplore() {
         defaultZoom={zoom}
         minZoom={MapZoom.min}
         maxZoom={MapZoom.max}
-        // isFractionalZoomEnabled={false}
+        isFractionalZoomEnabled={true}
         onZoomChanged={onZoomChange}
       >
         <MapStyleControl position={ControlPosition.LEFT_BOTTOM} />
