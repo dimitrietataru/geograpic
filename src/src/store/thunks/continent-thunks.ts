@@ -13,12 +13,7 @@ export const fetchContinents = createAsyncThunk(
 export const fetchAllContinents = createAppAsyncThunk(
   'continents/fetch-all',
   async (): Promise<ContinentQueryResponse> => {
-    const request = {
-      page: 1,
-      size: 10,
-    } as ContinentQueryRequest;
-
-    return fetchContinentsRequest(request);
+    return fetchContinentsRequest({} as ContinentQueryRequest);
   },
   {
     condition: (_, { getState }) => {

@@ -13,12 +13,7 @@ export const fetchCountries = createAsyncThunk(
 export const fetchAllCountries = createAppAsyncThunk(
   'countries/fetch-all',
   async (): Promise<CountryQueryResponse> => {
-    const request = {
-      page: 1,
-      size: 200,
-    } as CountryQueryRequest;
-
-    return fetchCountriesRequest(request);
+    return fetchCountriesRequest({} as CountryQueryRequest);
   },
   {
     condition: (_, { getState }) => {
