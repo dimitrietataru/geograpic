@@ -1,5 +1,5 @@
 import type { ThemeOptions } from '@mui/material';
-import { blue, green, grey, orange, pink, purple, teal } from '@mui/material/colors';
+import { blue, common, green, grey, orange, pink, purple, teal } from '@mui/material/colors';
 
 const BACKGROUND_DEFAULT = '#f8f8f8';
 const BACKGROUND_PAPER = '#fff';
@@ -54,6 +54,19 @@ export const lightTheme: ThemeOptions = {
           fillColor: pink[300],
           strokeColor: pink[800],
         },
+      },
+    },
+    pin: {
+      country: {
+        background: BACKGROUND_PAPER,
+        border: grey[400],
+        text: grey[900],
+      },
+      capital: {
+        icon: grey[800],
+        border: BACKGROUND_PAPER,
+        text: grey[900],
+        textBorder: common.black,
       },
     },
   },

@@ -61,5 +61,18 @@ export const darkTheme: ThemeOptions = {
         },
       },
     },
+    pin: {
+      country: {
+        background: grey[900],
+        border: grey[700],
+        text: grey[100],
+      },
+      capital: {
+        icon: grey[200],
+        border: grey[600],
+        text: grey[100],
+        textBorder: grey[800],
+      },
+    },
   },
 };

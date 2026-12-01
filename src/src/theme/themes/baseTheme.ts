@@ -56,6 +56,19 @@ declare module '@mui/material/styles' {
         };
       };
     };
+    pin: {
+      country: {
+        background: string;
+        border: string;
+        text: string;
+      };
+      capital: {
+        icon: string;
+        border: string;
+        text: string;
+        textBorder: string;
+      };
+    };
   }
 
   interface PaletteOptions {
@@ -101,6 +114,19 @@ declare module '@mui/material/styles' {
         };
       };
     };
+    pin: {
+      country: {
+        background: string;
+        border: string;
+        text: string;
+      };
+      capital: {
+        icon: string;
+        border: string;
+        text: string;
+        textBorder: string;
+      };
+    };
   }
 
   interface TypographyVariants {
@@ -108,6 +134,7 @@ declare module '@mui/material/styles' {
     tableText2: React.CSSProperties;
     mapPin1: React.CSSProperties;
     mapPin2: React.CSSProperties;
+    mapPin3: React.CSSProperties;
   }
 
   interface TypographyVariantsOptions {
@@ -115,6 +142,7 @@ declare module '@mui/material/styles' {
     tableText2: React.CSSProperties;
     mapPin1: React.CSSProperties;
     mapPin2: React.CSSProperties;
+    mapPin3: React.CSSProperties;
   }
 }
 
@@ -124,6 +152,7 @@ declare module '@mui/material/Typography' {
     tableText2: true;
     mapPin1: true;
     mapPin2: true;
+    mapPin3: true;
   }
 }
 
@@ -162,12 +191,20 @@ export const baseTheme: ThemeOptions = {
       textTransform: 'uppercase',
     },
     mapPin2: {
-      fontSize: '0.6rem',
+      fontSize: '0.75rem',
       fontWeight: 500,
-      lineHeight: 1,
+      lineHeight: 1.25,
       letterSpacing: 0.5,
       cursor: 'pointer',
       textTransform: 'uppercase',
+    },
+    mapPin3: {
+      fontSize: '0.875rem',
+      fontWeight: 600,
+      lineHeight: 1,
+      letterSpacing: 1.5,
+      cursor: 'pointer',
+      textTransform: 'none',
     },
     button: {
       fontSize: '1rem',

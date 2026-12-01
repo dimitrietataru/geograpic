@@ -1,5 +1,5 @@
 import { useMap } from '@vis.gl/react-google-maps';
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import CapitalMapPin from '../../../../../components/app-map-pins/capital-map-pin';
 import CountryMapPin from '../../../../../components/app-map-pins/country-map-pin';
 import { MapPriority } from '../../../../../constants/geo/map-priority';
@@ -17,12 +17,12 @@ import { getContinentByCodeSelector } from '../../../../../store/selectors/conti
 import { getCountriesByContinentIdSelector } from '../../../../../store/selectors/country-selector';
 import { useAppTheme } from '../../../../../theme/hooks/useAppTheme';
 import type { Continent } from '../../../../../types/continent';
-import type { Country } from '../../../../../types/country';
 
 function LayerContinentCountries({ continent }: { continent: Continent }) {
   const map = useMap();
   const { setFilters } = useExploreFilters();
   const { theme } = useAppTheme();
+  const [infoCountryId, setInfoCountryId] = useState<number>();
 
   const countries = useAppArgsSelector(getCountriesByContinentIdSelector, continent.id);
 
@@ -82,15 +82,6 @@ function LayerContinentCountries({ continent }: { continent: Continent }) {
     };
   }, [map, theme, setFilters, continent, countriesByPlaceId]);
 
-  const onCountryClick = (country: Country) => {
-    setFilters({
-      mapStyle: 'Administrative',
-      mapType: 'Country',
-      selectedContinent: continent.code,
-      selectedCountry: country.code,
-    });
-  };
-
   return (
     <>
       {countriesByPriority.map((country, index) => (
@@ -103,7 +94,9 @@ function LayerContinentCountries({ continent }: { continent: Continent }) {
           priority={MapPriority.country + index}
           placeId={country.googleId}
           position={{ lat: country.centerLat, lng: country.centerLng }}
-          onClick={() => onCountryClick(country)}
+          onClick={() => setInfoCountryId(country.id)}
+          isInfoOpen={infoCountryId === country.id}
+          onInfoClose={() => setInfoCountryId(undefined)}
         />
       ))}
     </>

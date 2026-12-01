@@ -1,10 +1,9 @@
 import AdjustIcon from '@mui/icons-material/Adjust';
-import { Box } from '@mui/material';
-import { AdvancedMarker, AdvancedMarkerAnchorPoint, CollisionBehavior } from '@vis.gl/react-google-maps';
+import { Box, Typography } from '@mui/material';
+import { AdvancedMarker, CollisionBehavior } from '@vis.gl/react-google-maps';
 import { useMemo, useState } from 'react';
-import { getContinentStrokeColor } from '../../../mappers/geo/map-colors-mapper';
-import type { CapitalMapPinProps } from './types';
 import { MapPriority } from '../../../constants/geo/map-priority';
+import type { CapitalMapPinProps } from './types';
 
 function CapitalMapPin(props: CapitalMapPinProps) {
   const [isHovered, setIsHovered] = useState(false);
@@ -15,9 +14,8 @@ function CapitalMapPin(props: CapitalMapPinProps) {
   return (
     <AdvancedMarker
       position={position}
-      anchorPoint={AdvancedMarkerAnchorPoint.CENTER}
-      collisionBehavior={CollisionBehavior.OPTIONAL_AND_HIDES_LOWER_PRIORITY}
-      zIndex={isHovered ? MapPriority.hoveredCapital : props.priority}
+      collisionBehavior={CollisionBehavior.REQUIRED}
+      zIndex={isHovered ? MapPriority.highlightedCapital : props.priority}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -25,23 +23,35 @@ function CapitalMapPin(props: CapitalMapPinProps) {
         sx={{
           position: 'relative',
           display: 'flex',
-          color: theme => getContinentStrokeColor(theme, props.continentCode),
+          flexDirection: 'row',
         }}
       >
-        <AdjustIcon sx={{ fontSize: 12, transform: isHovered ? `scale(${16 / 12})` : 'none' }} />
+        <AdjustIcon
+          sx={{
+            fontSize: 10,
+            transform: isHovered ? 'scale(1.25)' : 'none',
+            color: theme => theme.palette.pin.capital.icon,
+            '& path': {
+              stroke: theme => theme.palette.pin.capital.border,
+              strokeWidth: 3,
+              paintOrder: 'stroke',
+            },
+          }}
+        />
         {isHovered && (
-          <Box
-            sx={{
-              position: 'absolute',
-              // left: '100%',
-              // top: '50%',
-              // transform: 'translateY(-50%)',
-              whiteSpace: 'nowrap',
-              typography: 'mapPin2',
-            }}
+          <Typography
+            variant="mapPin3"
+            sx={[
+              { position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', whiteSpace: 'nowrap' },
+              {
+                color: theme => theme.palette.pin.capital.text,
+                WebkitTextStroke: theme => `4px ${theme.palette.pin.capital.textBorder}`,
+                paintOrder: 'stroke fill',
+              },
+            ]}
           >
             {props.name}
-          </Box>
+          </Typography>
         )}
       </Box>
     </AdvancedMarker>

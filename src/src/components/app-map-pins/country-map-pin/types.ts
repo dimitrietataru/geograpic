@@ -11,4 +11,7 @@ export interface CountryMapPinProps {
   placeId: string;
   position: MapPoint;
   onClick: () => void;
+
+  isInfoOpen: boolean;
+  onInfoClose: () => void;
 }
