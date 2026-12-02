@@ -37,6 +37,7 @@ function LayerWorld() {
       featureLayer.style = (options: google.maps.FeatureStyleFunctionOptions) => {
         const place = options.feature as google.maps.PlaceFeature;
         const continent = continentsByPlaceId.get(place.placeId);
+
         if (!continent) {
           return null;
         }
@@ -85,15 +86,7 @@ function LayerWorld() {
   return (
     <>
       {continents.map(continent => (
-        <ContinentMapPin
-          key={continent.googleId}
-          id={continent.id}
-          code={continent.code}
-          name={continent.name}
-          placeId={continent.googleId}
-          position={{ lat: continent.centerLat, lng: continent.centerLng }}
-          onClick={() => onContinentClick(continent)}
-        />
+        <ContinentMapPin key={continent.id} continent={continent} onClick={() => onContinentClick(continent)} />
       ))}
     </>
   );

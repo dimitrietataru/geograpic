@@ -5,13 +5,15 @@ import { MapPriority } from '../../../constants/geo/map-priority';
 import type { CountryMapPinProps } from './types';
 
 function CountryMapPin(props: CountryMapPinProps) {
+  const { country, priority, onClick, isInfoOpen, onInfoClose } = props;
+
+  const { centerLat: lat, centerLng: lng } = country;
+  const position = useMemo(() => ({ lat, lng }), [lat, lng]);
+
   const [markerRef, marker] = useAdvancedMarkerRef();
 
   const [isHovered, setIsHovered] = useState(false);
-  const isHighlighted = useMemo(() => props.isInfoOpen || isHovered, [props.isInfoOpen, isHovered]);
-
-  const { lat, lng } = props.position;
-  const position = useMemo(() => ({ lat, lng }), [lat, lng]);
+  const isHighlighted = useMemo(() => isInfoOpen || isHovered, [isInfoOpen, isHovered]);
 
   return (
     <>
@@ -19,15 +21,15 @@ function CountryMapPin(props: CountryMapPinProps) {
         ref={markerRef}
         position={position}
         collisionBehavior={CollisionBehavior.REQUIRED}
-        zIndex={isHighlighted ? MapPriority.highlightedCountry : props.priority}
-        onClick={props.onClick}
+        zIndex={isHighlighted ? MapPriority.highlightedCountry : priority}
+        onClick={onClick}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
       >
         <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', cursor: 'pointer' }}>
           <Chip
-            label={isHighlighted && <Typography variant="mapPin2">{props.name}</Typography>}
-            icon={<span className={`fi fis fi-${props.code.toLowerCase()}`} />}
+            label={isHighlighted && <Typography variant="mapPin2">{country.name}</Typography>}
+            icon={<span className={`fi fis fi-${country.code.toLowerCase()}`} />}
             color="primary"
             size={isHighlighted ? 'medium' : 'small'}
             variant="filled"
@@ -64,13 +66,13 @@ function CountryMapPin(props: CountryMapPinProps) {
           />
         </Box>
       </AdvancedMarker>
-      {props.isInfoOpen && (
+      {isInfoOpen && (
         <InfoWindow
           anchor={marker}
-          onClose={props.onInfoClose}
-          headerContent={<Box sx={{ color: 'black' }}>{props.name}</Box>}
+          onClose={onInfoClose}
+          headerContent={<Box sx={{ color: 'black' }}>{country.name}</Box>}
         >
-          <Box sx={{ typography: 'body2' }}>{props.name}</Box>
+          <Box sx={{ typography: 'body2' }}>{country.name}</Box>
         </InfoWindow>
       )}
     </>

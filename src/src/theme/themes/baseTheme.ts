@@ -1,4 +1,5 @@
 import type { ThemeOptions } from '@mui/material';
+import type { MapContinentColors, MapCountryColors } from './country-colors/types';
 
 declare module '@mui/material/styles' {
   interface Theme {
@@ -29,32 +30,8 @@ declare module '@mui/material/styles' {
       };
     };
     map: {
-      continent: {
-        af: {
-          fillColor: string;
-          strokeColor: string;
-        };
-        as: {
-          fillColor: string;
-          strokeColor: string;
-        };
-        eu: {
-          fillColor: string;
-          strokeColor: string;
-        };
-        oc: {
-          fillColor: string;
-          strokeColor: string;
-        };
-        na: {
-          fillColor: string;
-          strokeColor: string;
-        };
-        sa: {
-          fillColor: string;
-          strokeColor: string;
-        };
-      };
+      continent: MapContinentColors;
+      country: MapCountryColors;
     };
     pin: {
       country: {
@@ -87,32 +64,8 @@ declare module '@mui/material/styles' {
       };
     };
     map: {
-      continent: {
-        af: {
-          fillColor: string;
-          strokeColor: string;
-        };
-        as: {
-          fillColor: string;
-          strokeColor: string;
-        };
-        eu: {
-          fillColor: string;
-          strokeColor: string;
-        };
-        oc: {
-          fillColor: string;
-          strokeColor: string;
-        };
-        na: {
-          fillColor: string;
-          strokeColor: string;
-        };
-        sa: {
-          fillColor: string;
-          strokeColor: string;
-        };
-      };
+      continent: MapContinentColors;
+      country: MapCountryColors;
     };
     pin: {
       country: {

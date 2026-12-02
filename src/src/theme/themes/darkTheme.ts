@@ -1,6 +1,14 @@
 import type { ThemeOptions } from '@mui/material';
 import { blue, green, grey, orange, pink, purple, teal } from '@mui/material/colors';
 import { darken } from '@mui/material/styles';
+import {
+  AfricaColors,
+  AsiaColors,
+  EuropeColors,
+  NorthAmericaColors,
+  OceaniaColors,
+  SouthAmericaColors,
+} from './country-colors/countryColorsDark';
 
 const BACKGROUND_DEFAULT = '#121212';
 const BACKGROUND_PAPER = '#1e1e1e';
@@ -59,6 +67,18 @@ export const darkTheme: ThemeOptions = {
           fillColor: pink[200],
           strokeColor: pink[900],
         },
+      },
+      country: {
+        base: {
+          fillColor: '',
+          strokeColor: grey[900],
+        },
+        ...AfricaColors,
+        ...AsiaColors,
+        ...EuropeColors,
+        ...OceaniaColors,
+        ...NorthAmericaColors,
+        ...SouthAmericaColors,
       },
     },
     pin: {

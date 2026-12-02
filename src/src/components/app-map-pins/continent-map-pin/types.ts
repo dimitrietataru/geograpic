@@ -1,11 +1,6 @@
-import type { MapPoint } from '../../../types/geo/MapPoint';
+import type { Continent } from '../../../types/continent';
 
-export interface ContinentMapPinPros {
-  id: number;
-  code: string;
-  name: string;
-
-  placeId: string;
-  position: MapPoint;
+export interface ContinentMapPinProps {
+  continent: Continent;
   onClick: () => void;
 }

@@ -1,4 +1,6 @@
-import type { Theme } from '@mui/material/styles';
+import type { Palette, Theme } from '@mui/material/styles';
+
+export type CountryColors = Partial<Palette['map']['country']>;
 
 export type ThemeMode = 'light' | 'dark';
 

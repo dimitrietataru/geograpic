@@ -1,5 +1,13 @@
 import type { ThemeOptions } from '@mui/material';
-import { blue, common, green, grey, orange, pink, purple, teal } from '@mui/material/colors';
+import { blue, green, grey, orange, pink, purple, teal } from '@mui/material/colors';
+import {
+  AfricaColors,
+  AsiaColors,
+  EuropeColors,
+  NorthAmericaColors,
+  OceaniaColors,
+  SouthAmericaColors,
+} from './country-colors/countryColorsLight';
 
 const BACKGROUND_DEFAULT = '#f8f8f8';
 const BACKGROUND_PAPER = '#fff';
@@ -55,18 +63,30 @@ export const lightTheme: ThemeOptions = {
           strokeColor: pink[800],
         },
       },
+      country: {
+        base: {
+          fillColor: '',
+          strokeColor: grey[900],
+        },
+        ...AfricaColors,
+        ...AsiaColors,
+        ...EuropeColors,
+        ...OceaniaColors,
+        ...NorthAmericaColors,
+        ...SouthAmericaColors,
+      },
     },
     pin: {
       country: {
-        background: BACKGROUND_PAPER,
+        background: grey[50],
         border: grey[400],
         text: grey[900],
       },
       capital: {
         icon: grey[800],
-        border: BACKGROUND_PAPER,
+        border: grey[200],
         text: grey[900],
-        textBorder: common.black,
+        textBorder: grey[100],
       },
     },
   },

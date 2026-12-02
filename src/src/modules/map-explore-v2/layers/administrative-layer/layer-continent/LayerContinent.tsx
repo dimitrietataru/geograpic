@@ -5,12 +5,7 @@ import CountryMapPin from '../../../../../components/app-map-pins/country-map-pi
 import { MapPriority } from '../../../../../constants/geo/map-priority';
 import { MapZoom } from '../../../../../constants/geo/map-zoom';
 import { useExploreFilters } from '../../../../../hooks/filters/useExploreFilters';
-import {
-  getContinentFillColor,
-  getContinentFillOpacity,
-  getContinentStrokeColor,
-  getContinentStrokeWeight,
-} from '../../../../../mappers/geo/map-colors-mapper';
+import { getCountryFillColor, getCountryStrokeWeight } from '../../../../../mappers/geo/map-colors-mapper';
 import { useAppArgsSelector, useAppSelector } from '../../../../../store';
 import { getCapitalsByContinentIdSelector } from '../../../../../store/selectors/city-selector';
 import { getContinentByCodeSelector } from '../../../../../store/selectors/continent-selector';
@@ -22,12 +17,17 @@ function LayerContinentCountries({ continent }: { continent: Continent }) {
   const map = useMap();
   const { setFilters } = useExploreFilters();
   const { theme } = useAppTheme();
+
   const [infoCountryId, setInfoCountryId] = useState<number>();
 
   const countries = useAppArgsSelector(getCountriesByContinentIdSelector, continent.id);
-
   const countriesByPlaceId = useMemo(() => new Map(countries.map(c => [c.googleId, c])), [countries]);
   const countriesByPriority = useMemo(() => [...countries].sort((a, b) => a.area - b.area), [countries]);
+
+  const countryColors = useMemo(
+    () => new Map(countries.map(c => [c.googleId, getCountryFillColor(theme, c.code)])),
+    [countries, theme],
+  );
 
   useEffect(() => {
     if (!map) {
@@ -37,22 +37,21 @@ function LayerContinentCountries({ continent }: { continent: Continent }) {
     const featureLayer = map.getFeatureLayer('COUNTRY');
     const styleFeatureLayer = () => {
       const zoom = map.getZoom() ?? MapZoom.default;
-      const fillOpacity = getContinentFillOpacity(zoom);
-      const strokeWeight = getContinentStrokeWeight(zoom);
+      const strokeWeight = getCountryStrokeWeight(zoom);
 
       featureLayer.style = (options: google.maps.FeatureStyleFunctionOptions) => {
         const place = options.feature as google.maps.PlaceFeature;
-        const countryCode = countriesByPlaceId.get(place.placeId);
+        const fillColor = countryColors.get(place.placeId);
 
-        if (!countryCode) {
+        if (!fillColor) {
           return null;
         }
 
         return {
-          fillColor: getContinentFillColor(theme, continent.code),
-          fillOpacity: fillOpacity,
-          strokeColor: getContinentStrokeColor(theme, continent.code),
-          strokeWeight: strokeWeight,
+          fillColor: fillColor,
+          fillOpacity: 1,
+          strokeColor: theme.palette.map.country.base.strokeColor,
+          strokeWeight,
         };
       };
     };
@@ -80,20 +79,15 @@ function LayerContinentCountries({ continent }: { continent: Continent }) {
       onZoomChange.remove();
       onCountryClick.remove();
     };
-  }, [map, theme, setFilters, continent, countriesByPlaceId]);
+  }, [map, theme, setFilters, continent, countriesByPlaceId, countryColors]);
 
   return (
     <>
       {countriesByPriority.map((country, index) => (
         <CountryMapPin
           key={country.code}
-          id={country.id}
-          code={country.code}
-          name={country.name}
-          continentCode={continent.code}
+          country={country}
           priority={MapPriority.country + index}
-          placeId={country.googleId}
-          position={{ lat: country.centerLat, lng: country.centerLng }}
           onClick={() => setInfoCountryId(country.id)}
           isInfoOpen={infoCountryId === country.id}
           onInfoClose={() => setInfoCountryId(undefined)}

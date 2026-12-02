@@ -1,15 +1,8 @@
-import type { MapPoint } from '../../../types/geo/MapPoint';
+import type { Country } from '../../../types/country';
 
 export interface CountryMapPinProps {
-  id: number;
-  code: string;
-  name: string;
-
-  continentCode: string;
+  country: Country;
   priority: number;
-
-  placeId: string;
-  position: MapPoint;
   onClick: () => void;
 
   isInfoOpen: boolean;

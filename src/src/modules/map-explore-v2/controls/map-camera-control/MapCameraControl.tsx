@@ -31,7 +31,7 @@ function MapCameraControl() {
     if (filters.mapStyle === 'Administrative' && filters.mapType === 'World') {
       map.setOptions({
         minZoom: MapZoom.administrative.min,
-        maxZoom: MapZoom.administrative.max,
+        maxZoom: MapZoom.administrative.world.max,
         restriction: { latLngBounds: WORLD_BOUNDS, strictBounds: true },
       });
 

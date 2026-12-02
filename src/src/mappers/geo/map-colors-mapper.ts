@@ -39,10 +39,24 @@ export const getContinentStrokeColor = (theme: Theme, continentCode: string): st
 };
 
 export const getContinentFillOpacity = (zoom: number): number => {
-  return zoom >= 2 ? 1 : 0;
-  // return zoom <= 3 ? 0.8 : zoom <= 4 ? 0.8 : 0;
+  if (zoom >= 2) {
+    return 1;
+  }
+
+  return Math.max(0.8, 1 - 0.1 * Math.max(0, Math.ceil(zoom) - 2));
 };
 
 export const getContinentStrokeWeight = (zoom: number): number => {
-  return zoom <= 3 ? 0.8 : zoom <= 4 ? 0.6 : 0.4;
+  return Math.max(0.4, 1 - 0.2 * Math.max(0, Math.ceil(zoom) - 3));
+};
+
+export const getCountryFillColor = (theme: Theme, countryCode: string): string => {
+  const countryColors = theme.palette.map.country;
+  const key = countryCode.toLowerCase() as keyof typeof countryColors;
+
+  return key in countryColors ? countryColors[key].fillColor : '';
+};
+
+export const getCountryStrokeWeight = (zoom: number): number => {
+  return Math.max(0.6, 1 - 0.1 * Math.max(0, Math.ceil(zoom) - 5));
 };

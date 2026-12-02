@@ -1,19 +1,25 @@
 import { Box, Chip } from '@mui/material';
 import { AdvancedMarker, CollisionBehavior } from '@vis.gl/react-google-maps';
+import { useMemo } from 'react';
 import { getContinentFillColor, getContinentStrokeColor } from '../../../mappers/geo/map-colors-mapper';
-import type { ContinentMapPinPros } from './types';
+import type { ContinentMapPinProps } from './types';
 
-function ContinentMapPin(props: ContinentMapPinPros) {
+function ContinentMapPin(props: ContinentMapPinProps) {
+  const { continent, onClick } = props;
+
+  const { centerLat: lat, centerLng: lng } = continent;
+  const position = useMemo(() => ({ lat, lng }), [lat, lng]);
+
   return (
     <AdvancedMarker
-      title={props.name}
-      position={props.position}
+      title={continent.name}
+      position={position}
       collisionBehavior={CollisionBehavior.OPTIONAL_AND_HIDES_LOWER_PRIORITY}
-      onClick={props.onClick}
+      onClick={onClick}
     >
       <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', cursor: 'pointer' }}>
         <Chip
-          label={props.name}
+          label={continent.name}
           color="primary"
           size="medium"
           variant="filled"
@@ -21,8 +27,8 @@ function ContinentMapPin(props: ContinentMapPinPros) {
             typography: 'mapPin1',
             boxShadow: 1,
             border: 1.5,
-            borderColor: theme => getContinentStrokeColor(theme, props.code),
-            backgroundColor: theme => getContinentFillColor(theme, props.code),
+            borderColor: theme => getContinentStrokeColor(theme, continent.code),
+            backgroundColor: theme => getContinentFillColor(theme, continent.code),
           }}
         />
         <Box
@@ -33,7 +39,7 @@ function ContinentMapPin(props: ContinentMapPinPros) {
             borderLeft: '6px solid transparent',
             borderRight: '6px solid transparent',
             borderTop: '8px solid',
-            borderTopColor: theme => getContinentStrokeColor(theme, props.code),
+            borderTopColor: theme => getContinentStrokeColor(theme, continent.code),
           }}
         />
       </Box>
