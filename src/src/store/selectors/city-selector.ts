@@ -11,6 +11,10 @@ export const getCitiesSelector = (state: RootState) => citySelector.selectAll(st
 export const getCityByIdSelector = (id: number) => (state: RootState) => citySelector.selectById(state, id);
 export const getCitiesTotalSelector = (state: RootState) => citySelector.selectTotal(state);
 
+export const getCityLoadingSelector = (state: RootState) => cityState(state).loading;
+export const getCityErrorSelector = (state: RootState) => cityState(state).error;
+export const getCityCountSelector = (state: RootState) => cityState(state).count;
+
 export const getCapitalsByContinentIdSelector = createSelector(
   [getCitiesSelector, getCountriesByContinentIdSelector],
   (cities, countries) => {
@@ -21,7 +25,3 @@ export const getCapitalsByContinentIdSelector = createSelector(
       .filter(c => !(c.pointLat === 0 && c.pointLng === 0));
   },
 );
-
-export const getCityLoadingSelector = (state: RootState) => cityState(state).loading;
-export const getCityErrorSelector = (state: RootState) => cityState(state).error;
-export const getCityCountSelector = (state: RootState) => cityState(state).count;

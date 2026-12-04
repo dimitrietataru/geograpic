@@ -14,12 +14,13 @@ export const getCountryLoadingSelector = (state: RootState) => countryState(stat
 export const getCountryErrorSelector = (state: RootState) => countryState(state).error;
 export const getCountryCountSelector = (state: RootState) => countryState(state).count;
 
+export const getCountryByCodeSelector = (code?: string) => (state: RootState) =>
+  code ? countrySelector.selectAll(state).find(country => country.code === code) : undefined;
+
 export const getCountriesByContinentIdSelector = createSelector(
   [getCountriesSelector, (_: RootState, continentId: number) => continentId],
   (countries, continentId) => countries.filter(c => c.continentId === continentId),
 );
-export const getCountryByCodeSelector = (code?: string) => (state: RootState) =>
-  code ? countrySelector.selectAll(state).find(country => country.code === code) : undefined;
 
 export const getContinentsByCountryPlaceIdSelector = createSelector(
   [getCountriesSelector, getContinentsSelector],
