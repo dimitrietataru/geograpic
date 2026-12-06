@@ -13,6 +13,7 @@ import { getCountryByCodeSelector } from '../../store/selectors/country-selector
 import { fetchAllCapitals, fetchCountryCities } from '../../store/thunks/city-thunks';
 import { fetchAllContinents } from '../../store/thunks/continent-thunks';
 import { fetchAllCountries } from '../../store/thunks/country-thunks';
+import { fetchCountryRegions } from '../../store/thunks/region-thunks';
 import MapBreadcrumbs from '../map-explore/map-breadcrumbs';
 import MapCameraControl from './controls/map-camera-control';
 import MapStyleControl from './controls/map-style-control';
@@ -33,6 +34,7 @@ function MapExplore() {
   useEffect(() => {
     if (countryId) {
       void dispatch(fetchCountryCities(countryId));
+      void dispatch(fetchCountryRegions(countryId));
     }
   }, [dispatch, countryId]);
 

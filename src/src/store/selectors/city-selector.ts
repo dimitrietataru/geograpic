@@ -25,3 +25,12 @@ export const getCapitalsByContinentIdSelector = createSelector(
       .filter(c => !(c.pointLat === 0 && c.pointLng === 0));
   },
 );
+
+export const getCapitalsByCountryIdSelector = createSelector(
+  [getCitiesSelector, (_: RootState, countryId: number) => countryId],
+  (cities, countryId) =>
+    cities
+      .filter(c => (c.type & (CityTypes.Capital | CityTypes.RegionCapital)) !== 0)
+      .filter(c => c.countryId === countryId)
+      .filter(c => !(c.pointLat === 0 && c.pointLng === 0)),
+);

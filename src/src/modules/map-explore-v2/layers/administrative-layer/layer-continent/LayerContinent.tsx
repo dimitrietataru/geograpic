@@ -108,7 +108,6 @@ function LayerContinentCapitals({ continent }: { continent: Continent }) {
         <CapitalMapPin
           key={city.id}
           name={city.name}
-          continentCode={continent.code}
           priority={MapPriority.capital + index}
           position={{ lat: city.pointLat, lng: city.pointLng }}
         />
