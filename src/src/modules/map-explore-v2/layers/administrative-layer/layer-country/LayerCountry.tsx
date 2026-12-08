@@ -47,6 +47,7 @@ function LayerCountryRegions({ country }: { country: Country }) {
 }
 
 function LayerCountryCities({ country }: { country: Country }) {
+  const { filters } = useExploreFilters();
   const cities = useAppArgsSelector(getCapitalsByCountryIdSelector, country.id);
 
   const citiesByPriority = useMemo(() => [...cities].sort((a, b) => a.population - b.population), [cities]);
@@ -59,6 +60,8 @@ function LayerCountryCities({ country }: { country: Country }) {
           name={city.name}
           priority={((city.type & CityTypes.Capital) !== 0 ? MapPriority.capital : MapPriority.city) + index}
           position={{ lat: city.pointLat, lng: city.pointLng }}
+          display={filters.capitalPinDisplay}
+          overlap={filters.capitalPinOverlap}
         />
       ))}
     </>

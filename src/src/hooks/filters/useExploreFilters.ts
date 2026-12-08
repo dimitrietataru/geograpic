@@ -15,7 +15,7 @@ const DEFAULT_PIN_OVERLAP = 'Always';
 export function useExploreFilters() {
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const filters: ExploreQuery = useMemo((): ExploreQuery => {
+  const filters = useMemo((): Required<ExploreQuery> => {
     const mapStyle = (searchParams.get('mapStyle') ?? 'Default') as MapStyle;
     const mapType = (searchParams.get('mapType') ?? 'World') as MapType;
     const selectedContinent = toString(searchParams.get('continent'));

@@ -15,7 +15,7 @@ import type { Continent } from '../../../../../types/continent';
 
 function LayerContinentCountries({ continent }: { continent: Continent }) {
   const map = useMap();
-  const { setFilters } = useExploreFilters();
+  const { filters, setFilters } = useExploreFilters();
   const { theme } = useAppTheme();
 
   const [infoCountryId, setInfoCountryId] = useState<number>();
@@ -91,6 +91,8 @@ function LayerContinentCountries({ continent }: { continent: Continent }) {
           onClick={() => setInfoCountryId(country.id)}
           isInfoOpen={infoCountryId === country.id}
           onInfoClose={() => setInfoCountryId(undefined)}
+          display={filters.countryPinDisplay}
+          overlap={filters.countryPinOverlap}
         />
       ))}
     </>
@@ -98,6 +100,7 @@ function LayerContinentCountries({ continent }: { continent: Continent }) {
 }
 
 function LayerContinentCapitals({ continent }: { continent: Continent }) {
+  const { filters } = useExploreFilters();
   const capitals = useAppArgsSelector(getCapitalsByContinentIdSelector, continent.id);
 
   const capitalsByPriority = useMemo(() => [...capitals].sort((a, b) => a.population - b.population), [capitals]);
@@ -110,6 +113,8 @@ function LayerContinentCapitals({ continent }: { continent: Continent }) {
           name={city.name}
           priority={MapPriority.capital + index}
           position={{ lat: city.pointLat, lng: city.pointLng }}
+          display={filters.capitalPinDisplay}
+          overlap={filters.capitalPinOverlap}
         />
       ))}
     </>

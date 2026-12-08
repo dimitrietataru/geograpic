@@ -11,16 +11,20 @@ const en = {
     },
     pin: {
       settings: 'Setări pini',
-      country: 'Pin țară',
-      capital: 'Pin capitală',
+      title: {
+        country: 'Pin țară',
+        capital: 'Pin capitală',
+      },
+      subtitle: {
+        display: 'Afișare',
+        overlap: 'Suprapunere',
+      },
       display: {
-        label: 'Afișare',
-        icon: 'Pictogramă',
-        text: 'Text',
-        iconText: 'Ambele',
+        icon: 'Icon',
+        label: 'Text',
+        mixt: 'Ambele',
       },
       overlap: {
-        label: 'Suprapunere',
         always: 'Mereu',
         priority: 'Prioritate',
       },

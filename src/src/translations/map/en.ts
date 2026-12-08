@@ -11,16 +11,20 @@ const en = {
     },
     pin: {
       settings: 'Pin settings',
-      country: 'Country Pin',
-      capital: 'Capital Pin',
+      title: {
+        country: 'Country Pin',
+        capital: 'Capital Pin',
+      },
+      subtitle: {
+        display: 'Display',
+        overlap: 'Overlap',
+      },
       display: {
-        label: 'Display',
         icon: 'Icon',
-        text: 'Text',
-        iconText: 'Both',
+        label: 'Text',
+        mixt: 'Both',
       },
       overlap: {
-        label: 'Overlap',
         always: 'Always',
         priority: 'Priority',
       },

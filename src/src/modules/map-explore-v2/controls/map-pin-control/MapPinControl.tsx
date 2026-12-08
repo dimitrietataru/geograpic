@@ -29,7 +29,7 @@ function PinSection({ title, display, overlap, onDisplayChange, onOverlapChange 
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.5 }}>
       <Typography variant="subtitle2">{title}</Typography>
       <Typography variant="caption" color="text.secondary">
-        {t('map.pin.display.label')}
+        {t('map.pin.subtitle.display')}
       </Typography>
       <ToggleButtonGroup
         value={display}
@@ -40,11 +40,11 @@ function PinSection({ title, display, overlap, onDisplayChange, onOverlapChange 
         sx={{ display: 'grid', gridAutoFlow: 'column', gridAutoColumns: '1fr', whiteSpace: 'nowrap' }}
       >
         <ToggleButton value="Icon">{t('map.pin.display.icon')}</ToggleButton>
-        <ToggleButton value="Text">{t('map.pin.display.text')}</ToggleButton>
-        <ToggleButton value="IconText">{t('map.pin.display.iconText')}</ToggleButton>
+        <ToggleButton value="Label">{t('map.pin.display.label')}</ToggleButton>
+        <ToggleButton value="Mixt">{t('map.pin.display.mixt')}</ToggleButton>
       </ToggleButtonGroup>
       <Typography variant="caption" color="text.secondary">
-        {t('map.pin.overlap.label')}
+        {t('map.pin.subtitle.overlap')}
       </Typography>
       <ToggleButtonGroup
         value={overlap}
@@ -91,7 +91,7 @@ function MapPinControl({ position }: MapPinControlProps) {
             ]}
           >
             <PinSection
-              title={t('map.pin.country')}
+              title={t('map.pin.title.country')}
               display={filters.countryPinDisplay}
               overlap={filters.countryPinOverlap}
               onDisplayChange={countryPinDisplay => setFilters({ ...filters, countryPinDisplay }, { replace: true })}
@@ -99,7 +99,7 @@ function MapPinControl({ position }: MapPinControlProps) {
             />
             <Divider variant="middle" />
             <PinSection
-              title={t('map.pin.capital')}
+              title={t('map.pin.title.capital')}
               display={filters.capitalPinDisplay}
               overlap={filters.capitalPinOverlap}
               onDisplayChange={capitalPinDisplay => setFilters({ ...filters, capitalPinDisplay }, { replace: true })}
