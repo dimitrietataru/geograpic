@@ -1,11 +1,15 @@
 import { Box, Chip, Typography } from '@mui/material';
 import type { CountryLabelPinProps } from './types';
 
-function CountryLabelPin({ country, isHighlighted }: CountryLabelPinProps) {
+function CountryLabelPin({ country, labelType, isHighlighted }: CountryLabelPinProps) {
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', cursor: 'pointer' }}>
       <Chip
-        label={<Typography variant="mapPin2">{country.name}</Typography>}
+        label={
+          <Typography variant="mapPin2">
+            {isHighlighted || labelType !== 'Code' ? country.name : country.code}
+          </Typography>
+        }
         color="primary"
         size={isHighlighted ? 'medium' : 'small'}
         variant="filled"
@@ -15,6 +19,7 @@ function CountryLabelPin({ country, isHighlighted }: CountryLabelPinProps) {
           backgroundColor: theme => theme.palette.pin.country.background,
           borderColor: theme => theme.palette.pin.country.border,
           color: theme => theme.palette.pin.country.text,
+          '& .MuiChip-label': { pb: 0.25 },
         }}
       />
       <Box

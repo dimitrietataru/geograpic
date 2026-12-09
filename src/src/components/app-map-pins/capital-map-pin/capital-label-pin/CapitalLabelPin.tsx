@@ -1,7 +1,7 @@
 import { Box, Typography } from '@mui/material';
 import type { CapitalLabelPinProps } from './types';
 
-function CapitalLabelPin({ name, isHighlighted }: CapitalLabelPinProps) {
+function CapitalLabelPin({ city, labelType, isHighlighted }: CapitalLabelPinProps) {
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', cursor: 'pointer' }}>
       <Typography
@@ -12,7 +12,7 @@ function CapitalLabelPin({ name, isHighlighted }: CapitalLabelPinProps) {
           paintOrder: 'stroke fill',
         }}
       >
-        {name}
+        {isHighlighted || labelType !== 'Code' ? city.name : city.code.slice(2)}
       </Typography>
       {isHighlighted && (
         <Box

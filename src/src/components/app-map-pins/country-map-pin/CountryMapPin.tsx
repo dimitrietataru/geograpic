@@ -8,7 +8,7 @@ import CountryMixedPin from './country-mixed-pin';
 import type { CountryMapPinProps } from './types';
 
 function CountryMapPin(props: CountryMapPinProps) {
-  const { country, priority, onClick, isInfoOpen, onInfoClose, display, overlap } = props;
+  const { country, priority, onClick, isInfoOpen, onInfoClose, pinDisplay, pinLabel, pinOverlap } = props;
 
   const { centerLat: lat, centerLng: lng } = country;
   const position = useMemo(() => ({ lat, lng }), [lat, lng]);
@@ -19,7 +19,7 @@ function CountryMapPin(props: CountryMapPinProps) {
   const isHighlighted = useMemo(() => isInfoOpen || isHovered, [isInfoOpen, isHovered]);
 
   const appCollisionBehavior =
-    overlap === 'Priority' ? CollisionBehavior.OPTIONAL_AND_HIDES_LOWER_PRIORITY : CollisionBehavior.REQUIRED;
+    pinOverlap === 'Priority' ? CollisionBehavior.OPTIONAL_AND_HIDES_LOWER_PRIORITY : CollisionBehavior.REQUIRED;
 
   return (
     <>
@@ -32,9 +32,13 @@ function CountryMapPin(props: CountryMapPinProps) {
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
       >
-        {display === 'Icon' && <CountryIconPin country={country} isHighlighted={isHighlighted} />}
-        {display === 'Label' && <CountryLabelPin country={country} isHighlighted={isHighlighted} />}
-        {display === 'Mixt' && <CountryMixedPin country={country} isHighlighted={isHighlighted} />}
+        {pinDisplay === 'Icon' && <CountryIconPin country={country} isHighlighted={isHighlighted} />}
+        {pinDisplay === 'Label' && (
+          <CountryLabelPin country={country} labelType={pinLabel} isHighlighted={isHighlighted} />
+        )}
+        {pinDisplay === 'Mixt' && (
+          <CountryMixedPin country={country} labelType={pinLabel} isHighlighted={isHighlighted} />
+        )}
       </AdvancedMarker>
       {isInfoOpen && (
         <InfoWindow

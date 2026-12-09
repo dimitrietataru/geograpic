@@ -1,5 +1,6 @@
 import type { Country } from '../../../types/country';
 import type { PinDisplay } from '../../../types/geo/PinDisplay';
+import type { PinLabel } from '../../../types/geo/PinLabel';
 import type { PinOverlap } from '../../../types/geo/PinOverlap';
 
 export interface CountryMapPinProps {
@@ -10,6 +11,7 @@ export interface CountryMapPinProps {
   isInfoOpen: boolean;
   onInfoClose: () => void;
 
-  display: PinDisplay;
-  overlap: PinOverlap;
+  pinDisplay: PinDisplay;
+  pinLabel: PinLabel;
+  pinOverlap: PinOverlap;
 }

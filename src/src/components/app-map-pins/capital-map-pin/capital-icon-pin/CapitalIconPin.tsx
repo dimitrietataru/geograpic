@@ -2,7 +2,7 @@ import AdjustIcon from '@mui/icons-material/Adjust';
 import { Box, Typography } from '@mui/material';
 import type { CapitalIconPinProps } from './types';
 
-function CapitalIconPin({ name, isHighlighted }: CapitalIconPinProps) {
+function CapitalIconPin({ city, isHighlighted }: CapitalIconPinProps) {
   return (
     <Box
       sx={{
@@ -35,7 +35,7 @@ function CapitalIconPin({ name, isHighlighted }: CapitalIconPinProps) {
             },
           ]}
         >
-          {name}
+          {city.name}
         </Typography>
       )}
     </Box>

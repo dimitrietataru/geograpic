@@ -5,11 +5,15 @@ import type { ExploreQuery } from '../../types/explore';
 import type { MapStyle } from '../../types/geo/MapStyle';
 import type { MapType } from '../../types/geo/MapType';
 import type { PinDisplay } from '../../types/geo/PinDisplay';
+import type { PinLabel } from '../../types/geo/PinLabel';
 import type { PinOverlap } from '../../types/geo/PinOverlap';
 
 const DEFAULT_MAP_STYLE = 'Default';
 const DEFAULT_MAP_TYPE = 'World';
-const DEFAULT_PIN_DISPLAY = 'Icon';
+const DEFAULT_COUNTRY_PIN_DISPLAY = 'Mixt';
+const DEFAULT_CAPITAL_PIN_DISPLAY = 'Icon';
+const DEFAULT_COUNTRY_PIN_LABEL = 'Code';
+const DEFAULT_CAPITAL_PIN_LABEL = 'Name';
 const DEFAULT_PIN_OVERLAP = 'Always';
 
 export function useExploreFilters() {
@@ -21,9 +25,11 @@ export function useExploreFilters() {
     const selectedContinent = toString(searchParams.get('continent'));
     const selectedCountry = toString(searchParams.get('country'));
     const debug = searchParams.get('debug') === 'true';
-    const countryPinDisplay = (searchParams.get('countryPinDisplay') ?? DEFAULT_PIN_DISPLAY) as PinDisplay;
+    const countryPinDisplay = (searchParams.get('countryPinDisplay') ?? DEFAULT_COUNTRY_PIN_DISPLAY) as PinDisplay;
+    const countryPinLabel = (searchParams.get('countryPinLabel') ?? DEFAULT_COUNTRY_PIN_LABEL) as PinLabel;
     const countryPinOverlap = (searchParams.get('countryPinOverlap') ?? DEFAULT_PIN_OVERLAP) as PinOverlap;
-    const capitalPinDisplay = (searchParams.get('capitalPinDisplay') ?? DEFAULT_PIN_DISPLAY) as PinDisplay;
+    const capitalPinDisplay = (searchParams.get('capitalPinDisplay') ?? DEFAULT_CAPITAL_PIN_DISPLAY) as PinDisplay;
+    const capitalPinLabel = (searchParams.get('capitalPinLabel') ?? DEFAULT_CAPITAL_PIN_LABEL) as PinLabel;
     const capitalPinOverlap = (searchParams.get('capitalPinOverlap') ?? DEFAULT_PIN_OVERLAP) as PinOverlap;
 
     return {
@@ -33,8 +39,10 @@ export function useExploreFilters() {
       selectedCountry,
       debug,
       countryPinDisplay,
+      countryPinLabel,
       countryPinOverlap,
       capitalPinDisplay,
+      capitalPinLabel,
       capitalPinOverlap,
     };
   }, [searchParams]);
@@ -87,10 +95,18 @@ export function useExploreFilters() {
           }
 
           if (updates.countryPinDisplay !== undefined) {
-            if (updates.countryPinDisplay !== DEFAULT_PIN_DISPLAY) {
+            if (updates.countryPinDisplay !== DEFAULT_COUNTRY_PIN_DISPLAY) {
               next.set('countryPinDisplay', updates.countryPinDisplay);
             } else {
               next.delete('countryPinDisplay');
+            }
+          }
+
+          if (updates.countryPinLabel !== undefined) {
+            if (updates.countryPinLabel !== DEFAULT_COUNTRY_PIN_LABEL) {
+              next.set('countryPinLabel', updates.countryPinLabel);
+            } else {
+              next.delete('countryPinLabel');
             }
           }
 
@@ -103,10 +119,18 @@ export function useExploreFilters() {
           }
 
           if (updates.capitalPinDisplay !== undefined) {
-            if (updates.capitalPinDisplay !== DEFAULT_PIN_DISPLAY) {
+            if (updates.capitalPinDisplay !== DEFAULT_CAPITAL_PIN_DISPLAY) {
               next.set('capitalPinDisplay', updates.capitalPinDisplay);
             } else {
               next.delete('capitalPinDisplay');
+            }
+          }
+
+          if (updates.capitalPinLabel !== undefined) {
+            if (updates.capitalPinLabel !== DEFAULT_CAPITAL_PIN_LABEL) {
+              next.set('capitalPinLabel', updates.capitalPinLabel);
+            } else {
+              next.delete('capitalPinLabel');
             }
           }
 

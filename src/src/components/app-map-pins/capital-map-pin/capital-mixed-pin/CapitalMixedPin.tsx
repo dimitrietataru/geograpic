@@ -2,7 +2,7 @@ import AdjustIcon from '@mui/icons-material/Adjust';
 import { Box, Typography } from '@mui/material';
 import type { CapitalMixedPinProps } from './types';
 
-function CapitalMixedPin({ name, isHighlighted }: CapitalMixedPinProps) {
+function CapitalMixedPin({ city, labelType, isHighlighted }: CapitalMixedPinProps) {
   return (
     <Box
       sx={{
@@ -13,7 +13,7 @@ function CapitalMixedPin({ name, isHighlighted }: CapitalMixedPinProps) {
     >
       <AdjustIcon
         sx={{
-          fontSize: 10,
+          fontSize: 12,
           transform: isHighlighted ? 'scale(1.25)' : 'none',
           color: theme => theme.palette.pin.capital.icon,
           '& path': {
@@ -26,7 +26,7 @@ function CapitalMixedPin({ name, isHighlighted }: CapitalMixedPinProps) {
       <Typography
         variant="mapPin3"
         sx={[
-          { position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', whiteSpace: 'nowrap' },
+          { position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', whiteSpace: 'nowrap' },
           {
             color: theme => theme.palette.pin.capital.text,
             WebkitTextStroke: theme => `4px ${theme.palette.pin.capital.textBorder}`,
@@ -34,7 +34,7 @@ function CapitalMixedPin({ name, isHighlighted }: CapitalMixedPinProps) {
           },
         ]}
       >
-        {name}
+        {isHighlighted || labelType !== 'Code' ? city.name : city.code.slice(2)}
       </Typography>
     </Box>
   );

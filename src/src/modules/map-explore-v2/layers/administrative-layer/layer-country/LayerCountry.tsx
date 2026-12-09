@@ -57,11 +57,11 @@ function LayerCountryCities({ country }: { country: Country }) {
       {citiesByPriority.map((city, index) => (
         <CapitalMapPin
           key={city.id}
-          name={city.name}
+          city={city}
           priority={((city.type & CityTypes.Capital) !== 0 ? MapPriority.capital : MapPriority.city) + index}
-          position={{ lat: city.pointLat, lng: city.pointLng }}
-          display={filters.capitalPinDisplay}
-          overlap={filters.capitalPinOverlap}
+          pinDisplay={filters.capitalPinDisplay}
+          pinLabel={filters.capitalPinLabel}
+          pinOverlap={filters.capitalPinOverlap}
         />
       ))}
     </>

@@ -7,25 +7,27 @@ import CapitalMixedPin from './capital-mixed-pin';
 import type { CapitalMapPinProps } from './types';
 
 function CapitalMapPin(props: CapitalMapPinProps) {
-  const [isHovered, setIsHovered] = useState(false);
+  const { city, priority, pinDisplay, pinLabel, pinOverlap } = props;
 
-  const { lat, lng } = props.position;
+  const { pointLat: lat, pointLng: lng } = city;
   const position = useMemo(() => ({ lat, lng }), [lat, lng]);
 
+  const [isHovered, setIsHovered] = useState(false);
+
   const appCollisionBehavior =
-    props.overlap === 'Priority' ? CollisionBehavior.OPTIONAL_AND_HIDES_LOWER_PRIORITY : CollisionBehavior.REQUIRED;
+    pinOverlap === 'Priority' ? CollisionBehavior.OPTIONAL_AND_HIDES_LOWER_PRIORITY : CollisionBehavior.REQUIRED;
 
   return (
     <AdvancedMarker
       position={position}
       collisionBehavior={appCollisionBehavior}
-      zIndex={isHovered ? MapPriority.highlightedCapital : props.priority}
+      zIndex={isHovered ? MapPriority.highlightedCapital : priority}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      {props.display === 'Icon' && <CapitalIconPin name={props.name} isHighlighted={isHovered} />}
-      {props.display === 'Label' && <CapitalLabelPin name={props.name} isHighlighted={isHovered} />}
-      {props.display === 'Mixt' && <CapitalMixedPin name={props.name} isHighlighted={isHovered} />}
+      {pinDisplay === 'Icon' && <CapitalIconPin city={city} isHighlighted={isHovered} />}
+      {pinDisplay === 'Label' && <CapitalLabelPin city={city} labelType={pinLabel} isHighlighted={isHovered} />}
+      {pinDisplay === 'Mixt' && <CapitalMixedPin city={city} labelType={pinLabel} isHighlighted={isHovered} />}
     </AdvancedMarker>
   );
 }

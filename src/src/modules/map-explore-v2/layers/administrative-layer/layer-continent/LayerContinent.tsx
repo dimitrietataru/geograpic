@@ -91,8 +91,9 @@ function LayerContinentCountries({ continent }: { continent: Continent }) {
           onClick={() => setInfoCountryId(country.id)}
           isInfoOpen={infoCountryId === country.id}
           onInfoClose={() => setInfoCountryId(undefined)}
-          display={filters.countryPinDisplay}
-          overlap={filters.countryPinOverlap}
+          pinDisplay={filters.countryPinDisplay}
+          pinLabel={filters.countryPinLabel}
+          pinOverlap={filters.countryPinOverlap}
         />
       ))}
     </>
@@ -110,11 +111,11 @@ function LayerContinentCapitals({ continent }: { continent: Continent }) {
       {capitalsByPriority.map((city, index) => (
         <CapitalMapPin
           key={city.id}
-          name={city.name}
+          city={city}
           priority={MapPriority.capital + index}
-          position={{ lat: city.pointLat, lng: city.pointLng }}
-          display={filters.capitalPinDisplay}
-          overlap={filters.capitalPinOverlap}
+          pinDisplay={filters.capitalPinDisplay}
+          pinLabel={filters.capitalPinLabel}
+          pinOverlap={filters.capitalPinOverlap}
         />
       ))}
     </>

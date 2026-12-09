@@ -1,12 +1,13 @@
-import type { MapPoint } from '../../../types/geo/MapPoint';
+import type { City } from '../../../types/city';
 import type { PinDisplay } from '../../../types/geo/PinDisplay';
+import type { PinLabel } from '../../../types/geo/PinLabel';
 import type { PinOverlap } from '../../../types/geo/PinOverlap';
 
 export interface CapitalMapPinProps {
-  name: string;
-  position: MapPoint;
+  city: City;
   priority: number;
 
-  display: PinDisplay;
-  overlap: PinOverlap;
+  pinDisplay: PinDisplay;
+  pinLabel: PinLabel;
+  pinOverlap: PinOverlap;
 }

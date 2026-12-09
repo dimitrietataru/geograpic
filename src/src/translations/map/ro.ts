@@ -17,12 +17,17 @@ const en = {
       },
       subtitle: {
         display: 'Afișare',
+        label: 'Etichetă',
         overlap: 'Suprapunere',
       },
       display: {
         icon: 'Icon',
         label: 'Text',
         mixt: 'Ambele',
+      },
+      label: {
+        code: 'Cod',
+        name: 'Nume',
       },
       overlap: {
         always: 'Mereu',

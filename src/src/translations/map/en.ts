@@ -17,12 +17,17 @@ const en = {
       },
       subtitle: {
         display: 'Display',
+        label: 'Label',
         overlap: 'Overlap',
       },
       display: {
         icon: 'Icon',
         label: 'Text',
         mixt: 'Both',
+      },
+      label: {
+        code: 'Code',
+        name: 'Name',
       },
       overlap: {
         always: 'Always',

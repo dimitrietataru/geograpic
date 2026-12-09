@@ -146,7 +146,7 @@ export const baseTheme: ThemeOptions = {
     mapPin2: {
       fontSize: '0.75rem',
       fontWeight: 500,
-      lineHeight: 1.25,
+      lineHeight: 1,
       letterSpacing: 0.5,
       cursor: 'pointer',
       textTransform: 'uppercase',

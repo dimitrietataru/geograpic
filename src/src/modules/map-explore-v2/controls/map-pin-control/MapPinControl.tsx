@@ -7,15 +7,30 @@ import { useExploreFilters } from '../../../../hooks/filters/useExploreFilters';
 import { useAppTheme } from '../../../../theme/hooks/useAppTheme';
 import { useMapTranslations } from '../../../../translations/useAppTranslations';
 import type { PinDisplay } from '../../../../types/geo/PinDisplay';
+import type { PinLabel } from '../../../../types/geo/PinLabel';
 import type { PinOverlap } from '../../../../types/geo/PinOverlap';
 import type { MapPinControlProps, PinSectionProps } from './types';
 
-function PinSection({ title, display, overlap, onDisplayChange, onOverlapChange }: PinSectionProps) {
+function PinSection({
+  title,
+  display,
+  label,
+  overlap,
+  onDisplayChange,
+  onLabelChange,
+  onOverlapChange,
+}: PinSectionProps) {
   const [t] = useMapTranslations();
 
   const onDisplayToggle = (_event: React.MouseEvent<HTMLElement>, value: PinDisplay | null): void => {
     if (value !== null) {
       onDisplayChange(value);
+    }
+  };
+
+  const onLabelToggle = (_event: React.MouseEvent<HTMLElement>, value: PinLabel | null): void => {
+    if (value !== null) {
+      onLabelChange(value);
     }
   };
 
@@ -42,6 +57,21 @@ function PinSection({ title, display, overlap, onDisplayChange, onOverlapChange 
         <ToggleButton value="Icon">{t('map.pin.display.icon')}</ToggleButton>
         <ToggleButton value="Label">{t('map.pin.display.label')}</ToggleButton>
         <ToggleButton value="Mixt">{t('map.pin.display.mixt')}</ToggleButton>
+      </ToggleButtonGroup>
+      <Typography variant="caption" color="text.secondary" sx={{ opacity: display === 'Icon' ? 0.5 : 1 }}>
+        {t('map.pin.subtitle.label')}
+      </Typography>
+      <ToggleButtonGroup
+        value={label}
+        onChange={onLabelToggle}
+        disabled={display === 'Icon'}
+        exclusive
+        size="small"
+        fullWidth
+        sx={{ display: 'grid', gridAutoFlow: 'column', gridAutoColumns: '1fr', whiteSpace: 'nowrap' }}
+      >
+        <ToggleButton value="Code">{t('map.pin.label.code')}</ToggleButton>
+        <ToggleButton value="Name">{t('map.pin.label.name')}</ToggleButton>
       </ToggleButtonGroup>
       <Typography variant="caption" color="text.secondary">
         {t('map.pin.subtitle.overlap')}
@@ -93,16 +123,20 @@ function MapPinControl({ position }: MapPinControlProps) {
             <PinSection
               title={t('map.pin.title.country')}
               display={filters.countryPinDisplay}
+              label={filters.countryPinLabel}
               overlap={filters.countryPinOverlap}
               onDisplayChange={countryPinDisplay => setFilters({ ...filters, countryPinDisplay }, { replace: true })}
+              onLabelChange={countryPinLabel => setFilters({ ...filters, countryPinLabel }, { replace: true })}
               onOverlapChange={countryPinOverlap => setFilters({ ...filters, countryPinOverlap }, { replace: true })}
             />
             <Divider variant="middle" />
             <PinSection
               title={t('map.pin.title.capital')}
               display={filters.capitalPinDisplay}
+              label={filters.capitalPinLabel}
               overlap={filters.capitalPinOverlap}
               onDisplayChange={capitalPinDisplay => setFilters({ ...filters, capitalPinDisplay }, { replace: true })}
+              onLabelChange={capitalPinLabel => setFilters({ ...filters, capitalPinLabel }, { replace: true })}
               onOverlapChange={capitalPinOverlap => setFilters({ ...filters, capitalPinOverlap }, { replace: true })}
             />
           </Paper>

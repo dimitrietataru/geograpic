@@ -1,4 +1,6 @@
+import type { City } from '../../../../types/city';
+
 export interface CapitalIconPinProps {
-  name: string;
+  city: City;
   isHighlighted: boolean;
 }
