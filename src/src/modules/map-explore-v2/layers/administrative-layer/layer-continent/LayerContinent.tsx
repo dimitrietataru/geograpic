@@ -1,6 +1,6 @@
 import { useMap } from '@vis.gl/react-google-maps';
 import { useEffect, useMemo, useState } from 'react';
-import CapitalMapPin from '../../../../../components/app-map-pins/capital-map-pin';
+import CountryCapitalMapPin from '../../../../../components/app-map-pins/country-capital-map-pin';
 import CountryMapPin from '../../../../../components/app-map-pins/country-map-pin';
 import { MapPriority } from '../../../../../constants/geo/map-priority';
 import { MapZoom } from '../../../../../constants/geo/map-zoom';
@@ -109,7 +109,7 @@ function LayerContinentCapitals({ continent }: { continent: Continent }) {
   return (
     <>
       {capitalsByPriority.map((city, index) => (
-        <CapitalMapPin
+        <CountryCapitalMapPin
           key={city.id}
           city={city}
           priority={MapPriority.capital + index}

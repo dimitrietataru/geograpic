@@ -4,9 +4,9 @@ import { MapPriority } from '../../../constants/geo/map-priority';
 import CapitalIconPin from './capital-icon-pin';
 import CapitalLabelPin from './capital-label-pin';
 import CapitalMixedPin from './capital-mixed-pin';
-import type { CapitalMapPinProps } from './types';
+import type { CountryCapitalMapPinProps } from './types';
 
-function CapitalMapPin(props: CapitalMapPinProps) {
+function CountryCapitalMapPin(props: CountryCapitalMapPinProps) {
   const { city, priority, pinDisplay, pinLabel, pinOverlap } = props;
 
   const { pointLat: lat, pointLng: lng } = city;
@@ -32,4 +32,4 @@ function CapitalMapPin(props: CapitalMapPinProps) {
   );
 }
 
-export default CapitalMapPin;
+export default CountryCapitalMapPin;

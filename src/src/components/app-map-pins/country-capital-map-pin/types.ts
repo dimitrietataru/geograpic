@@ -3,7 +3,7 @@ import type { PinDisplay } from '../../../types/geo/PinDisplay';
 import type { PinLabel } from '../../../types/geo/PinLabel';
 import type { PinOverlap } from '../../../types/geo/PinOverlap';
 
-export interface CapitalMapPinProps {
+export interface CountryCapitalMapPinProps {
   city: City;
   priority: number;
 

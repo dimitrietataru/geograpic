@@ -1,8 +1,11 @@
 import { useMap } from '@vis.gl/react-google-maps';
 import { useEffect, useMemo } from 'react';
-import CapitalMapPin from '../../../../../components/app-map-pins/capital-map-pin';
+import CountryCapitalMapPin from '../../../../../components/app-map-pins/country-capital-map-pin';
+import RegionCapitalMapPin from '../../../../../components/app-map-pins/region-capital-map-pin';
+import RegionMapPin from '../../../../../components/app-map-pins/region-map-pin';
 import { MapPriority } from '../../../../../constants/geo/map-priority';
 import { useExploreFilters } from '../../../../../hooks/filters/useExploreFilters';
+import { getCountryFillColor } from '../../../../../mappers/geo/map-colors-mapper';
 import { useAppArgsSelector, useAppSelector } from '../../../../../store';
 import { getCapitalsByCountryIdSelector } from '../../../../../store/selectors/city-selector';
 import { getContinentByCodeSelector } from '../../../../../store/selectors/continent-selector';
@@ -18,11 +21,14 @@ function LayerCountryRegions({ country }: { country: Country }) {
 
   const regions = useAppArgsSelector(getRegionsByCountryIdSelector, country.id);
   const regionPlaceIds = useMemo(() => new Set(regions.map(r => r.googleId)), [regions]);
+  const regionsByPriority = useMemo(() => [...regions].sort((a, b) => a.area - b.area), [regions]);
 
   useEffect(() => {
     if (!map) {
       return;
     }
+
+    const fillColor = getCountryFillColor(theme, country.code);
 
     const featureLayer = map.getFeatureLayer('ADMINISTRATIVE_AREA_LEVEL_1');
     featureLayer.style = (options: google.maps.FeatureStyleFunctionOptions) => {
@@ -32,7 +38,8 @@ function LayerCountryRegions({ country }: { country: Country }) {
       }
 
       return {
-        fillOpacity: 0,
+        fillColor,
+        fillOpacity: 1,
         strokeColor: theme.palette.common.white,
         strokeWeight: 1,
       };
@@ -41,9 +48,15 @@ function LayerCountryRegions({ country }: { country: Country }) {
     return () => {
       featureLayer.style = null;
     };
-  }, [map, theme, regionPlaceIds]);
+  }, [map, theme, country.code, regionPlaceIds]);
 
-  return null;
+  return (
+    <>
+      {regionsByPriority.map((region, index) => (
+        <RegionMapPin key={region.id} region={region} priority={MapPriority.region + index} />
+      ))}
+    </>
+  );
 }
 
 function LayerCountryCities({ country }: { country: Country }) {
@@ -54,16 +67,26 @@ function LayerCountryCities({ country }: { country: Country }) {
 
   return (
     <>
-      {citiesByPriority.map((city, index) => (
-        <CapitalMapPin
-          key={city.id}
-          city={city}
-          priority={((city.type & CityTypes.Capital) !== 0 ? MapPriority.capital : MapPriority.city) + index}
-          pinDisplay={filters.capitalPinDisplay}
-          pinLabel={filters.capitalPinLabel}
-          pinOverlap={filters.capitalPinOverlap}
-        />
-      ))}
+      {citiesByPriority.map((city, index) => {
+        if ((city.type & CityTypes.Capital) !== 0) {
+          return (
+            <CountryCapitalMapPin
+              key={city.id}
+              city={city}
+              priority={MapPriority.capital + index}
+              pinDisplay={filters.capitalPinDisplay}
+              pinLabel={filters.capitalPinLabel}
+              pinOverlap={filters.capitalPinOverlap}
+            />
+          );
+        }
+
+        if ((city.type & CityTypes.RegionCapital) !== 0) {
+          return <RegionCapitalMapPin key={city.id} city={city} priority={MapPriority.regionCapital + index} />;
+        }
+
+        return null;
+      })}
     </>
   );
 }
