@@ -1,4 +1,4 @@
-import { blue, green, orange, pink, purple, teal } from '@mui/material/colors';
+import { blue, cyan, green, indigo, purple, teal } from '@mui/material/colors';
 import type { CountryColors } from '../../types';
 
 const AF_FILL_1 = green[100];
@@ -63,10 +63,10 @@ export const AfricaColors = {
   zw: { fillColor: AF_FILL_4 },
 } satisfies CountryColors;
 
-const AS_FILL_1 = orange[100];
-const AS_FILL_2 = orange[200];
-const AS_FILL_3 = orange[300];
-const AS_FILL_4 = orange[400];
+const AS_FILL_1 = cyan[100];
+const AS_FILL_2 = cyan[200];
+const AS_FILL_3 = cyan[300];
+const AS_FILL_4 = cyan[400];
 
 export const AsiaColors = {
   ae: { fillColor: AS_FILL_1 },
@@ -225,10 +225,10 @@ export const NorthAmericaColors = {
   vc: { fillColor: NA_FILL_1 },
 } satisfies CountryColors;
 
-const SA_FILL_1 = pink[50];
-const SA_FILL_2 = pink[100];
-const SA_FILL_3 = pink[200];
-const SA_FILL_4 = pink[300];
+const SA_FILL_1 = indigo[50];
+const SA_FILL_2 = indigo[100];
+const SA_FILL_3 = indigo[200];
+const SA_FILL_4 = indigo[300];
 
 export const SouthAmericaColors = {
   ar: { fillColor: SA_FILL_2 },

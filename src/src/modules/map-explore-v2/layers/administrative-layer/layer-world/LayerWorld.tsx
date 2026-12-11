@@ -1,5 +1,6 @@
+import { emphasize } from '@mui/material/styles';
 import { useMap } from '@vis.gl/react-google-maps';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import ContinentMapPin from '../../../../../components/app-map-pins/continent-map-pin';
 import { MapZoom } from '../../../../../constants/geo/map-zoom';
 import { useExploreFilters } from '../../../../../hooks/filters/useExploreFilters';
@@ -23,6 +24,8 @@ function LayerWorld() {
   const continents = useAppSelector(getContinentsSelector);
   const continentsByPlaceId = useAppSelector(getContinentsByCountryPlaceIdSelector);
 
+  const [hoveredContinentCode, setHoveredContinentCode] = useState<string>();
+
   useEffect(() => {
     if (!map) {
       return;
@@ -42,10 +45,13 @@ function LayerWorld() {
           return null;
         }
 
+        const fillColor = getContinentFillColor(theme, continent.code);
+        const strokeColor = getContinentStrokeColor(theme, continent.code);
+
         return {
-          fillColor: getContinentFillColor(theme, continent.code),
+          fillColor: continent.code === hoveredContinentCode ? emphasize(fillColor, 0.075) : fillColor,
           fillOpacity: fillOpacity,
-          strokeColor: getContinentStrokeColor(theme, continent.code),
+          strokeColor: strokeColor,
           strokeWeight: strokeWeight,
         };
       };
@@ -73,7 +79,7 @@ function LayerWorld() {
       onZoomChange.remove();
       onCountryClick.remove();
     };
-  }, [map, theme, setFilters, continentsByPlaceId]);
+  }, [map, theme, setFilters, continentsByPlaceId, hoveredContinentCode]);
 
   const onContinentClick = (continent: Continent) => {
     setFilters({
@@ -86,7 +92,13 @@ function LayerWorld() {
   return (
     <>
       {continents.map(continent => (
-        <ContinentMapPin key={continent.id} continent={continent} onClick={() => onContinentClick(continent)} />
+        <ContinentMapPin
+          key={continent.id}
+          continent={continent}
+          onClick={() => onContinentClick(continent)}
+          onMouseEnter={() => setHoveredContinentCode(continent.code)}
+          onMouseLeave={() => setHoveredContinentCode(undefined)}
+        />
       ))}
     </>
   );

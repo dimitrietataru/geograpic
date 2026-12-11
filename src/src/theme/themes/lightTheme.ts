@@ -1,5 +1,5 @@
 import type { ThemeOptions } from '@mui/material';
-import { blue, green, grey, orange, pink, purple, teal } from '@mui/material/colors';
+import { blue, cyan, green, grey, indigo, purple, teal } from '@mui/material/colors';
 import {
   AfricaColors,
   AsiaColors,
@@ -39,28 +39,40 @@ export const lightTheme: ThemeOptions = {
     map: {
       continent: {
         af: {
-          fillColor: green[300],
+          fillColor: green[200],
           strokeColor: green[800],
+          pinFillColor: green[100],
+          pinStrokeColor: green[900],
         },
         as: {
-          fillColor: orange[300],
-          strokeColor: orange[800],
+          fillColor: cyan[200],
+          strokeColor: cyan[800],
+          pinFillColor: cyan[100],
+          pinStrokeColor: cyan[900],
         },
         eu: {
-          fillColor: blue[300],
+          fillColor: blue[200],
           strokeColor: blue[800],
+          pinFillColor: blue[100],
+          pinStrokeColor: blue[900],
         },
         oc: {
-          fillColor: teal[300],
+          fillColor: teal[200],
           strokeColor: teal[800],
+          pinFillColor: teal[100],
+          pinStrokeColor: teal[900],
         },
         na: {
-          fillColor: purple[300],
+          fillColor: purple[200],
           strokeColor: purple[800],
+          pinFillColor: purple[100],
+          pinStrokeColor: purple[900],
         },
         sa: {
-          fillColor: pink[300],
-          strokeColor: pink[800],
+          fillColor: indigo[200],
+          strokeColor: indigo[800],
+          pinFillColor: indigo[100],
+          pinStrokeColor: indigo[900],
         },
       },
       country: {
@@ -77,6 +89,9 @@ export const lightTheme: ThemeOptions = {
       },
     },
     pin: {
+      continent: {
+        text: grey[800],
+      },
       country: {
         background: grey[50],
         border: grey[400],

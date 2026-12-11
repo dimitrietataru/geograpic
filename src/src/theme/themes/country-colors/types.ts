@@ -2,26 +2,38 @@ export interface MapContinentColors {
   af: {
     fillColor: string;
     strokeColor: string;
+    pinFillColor: string;
+    pinStrokeColor: string;
   };
   as: {
     fillColor: string;
     strokeColor: string;
+    pinFillColor: string;
+    pinStrokeColor: string;
   };
   eu: {
     fillColor: string;
     strokeColor: string;
+    pinFillColor: string;
+    pinStrokeColor: string;
   };
   oc: {
     fillColor: string;
     strokeColor: string;
+    pinFillColor: string;
+    pinStrokeColor: string;
   };
   na: {
     fillColor: string;
     strokeColor: string;
+    pinFillColor: string;
+    pinStrokeColor: string;
   };
   sa: {
     fillColor: string;
     strokeColor: string;
+    pinFillColor: string;
+    pinStrokeColor: string;
   };
 }
 

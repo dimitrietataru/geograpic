@@ -1,6 +1,6 @@
 import type { ThemeOptions } from '@mui/material';
-import { blue, green, grey, orange, pink, purple, teal } from '@mui/material/colors';
-import { darken } from '@mui/material/styles';
+import { blue, cyan, green, grey, indigo, purple, teal } from '@mui/material/colors';
+import { alpha, darken } from '@mui/material/styles';
 import {
   AfricaColors,
   AsiaColors,
@@ -12,6 +12,7 @@ import {
 
 const BACKGROUND_DEFAULT = '#121212';
 const BACKGROUND_PAPER = '#1e1e1e';
+const CONTINENT_PIN_FILL = alpha(darken(blue[900], 0.7), 0.9);
 
 export const darkTheme: ThemeOptions = {
   palette: {
@@ -44,28 +45,40 @@ export const darkTheme: ThemeOptions = {
     map: {
       continent: {
         af: {
-          fillColor: green[200],
-          strokeColor: green[900],
+          fillColor: darken(green[900], 0.05),
+          strokeColor: green[500],
+          pinFillColor: CONTINENT_PIN_FILL,
+          pinStrokeColor: green[300],
         },
         as: {
-          fillColor: orange[200],
-          strokeColor: orange[900],
+          fillColor: darken(cyan[900], 0.1),
+          strokeColor: cyan[600],
+          pinFillColor: CONTINENT_PIN_FILL,
+          pinStrokeColor: cyan[400],
         },
         eu: {
-          fillColor: blue[200],
-          strokeColor: blue[900],
+          fillColor: darken(blue[900], 0.1),
+          strokeColor: blue[600],
+          pinFillColor: CONTINENT_PIN_FILL,
+          pinStrokeColor: blue[300],
         },
         oc: {
-          fillColor: teal[200],
-          strokeColor: teal[900],
+          fillColor: darken(teal[900], 0.25),
+          strokeColor: teal[600],
+          pinFillColor: CONTINENT_PIN_FILL,
+          pinStrokeColor: teal[400],
         },
         na: {
-          fillColor: purple[200],
-          strokeColor: purple[900],
+          fillColor: darken(purple[900], 0.25),
+          strokeColor: purple[500],
+          pinFillColor: CONTINENT_PIN_FILL,
+          pinStrokeColor: purple[300],
         },
         sa: {
-          fillColor: pink[200],
-          strokeColor: pink[900],
+          fillColor: darken(indigo[900], 0.2),
+          strokeColor: indigo[400],
+          pinFillColor: CONTINENT_PIN_FILL,
+          pinStrokeColor: indigo[300],
         },
       },
       country: {
@@ -82,6 +95,9 @@ export const darkTheme: ThemeOptions = {
       },
     },
     pin: {
+      continent: {
+        text: grey[100],
+      },
       country: {
         background: grey[900],
         border: grey[700],

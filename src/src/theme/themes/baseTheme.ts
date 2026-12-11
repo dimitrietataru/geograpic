@@ -34,6 +34,9 @@ declare module '@mui/material/styles' {
       country: MapCountryColors;
     };
     pin: {
+      continent: {
+        text: string;
+      };
       country: {
         background: string;
         border: string;
@@ -68,6 +71,9 @@ declare module '@mui/material/styles' {
       country: MapCountryColors;
     };
     pin: {
+      continent: {
+        text: string;
+      };
       country: {
         background: string;
         border: string;
@@ -85,7 +91,7 @@ declare module '@mui/material/styles' {
   interface TypographyVariants {
     tableText1: React.CSSProperties;
     tableText2: React.CSSProperties;
-    mapPin1: React.CSSProperties;
+    mapPinContinent: React.CSSProperties;
     mapPin2: React.CSSProperties;
     mapPin3: React.CSSProperties;
   }
@@ -93,7 +99,7 @@ declare module '@mui/material/styles' {
   interface TypographyVariantsOptions {
     tableText1: React.CSSProperties;
     tableText2: React.CSSProperties;
-    mapPin1: React.CSSProperties;
+    mapPinContinent: React.CSSProperties;
     mapPin2: React.CSSProperties;
     mapPin3: React.CSSProperties;
   }
@@ -135,11 +141,11 @@ export const baseTheme: ThemeOptions = {
       fontWeight: 400,
       lineHeight: 1.25,
     },
-    mapPin1: {
+    mapPinContinent: {
       fontSize: '1rem',
-      fontWeight: 500,
-      lineHeight: 1.25,
-      letterSpacing: 2,
+      fontWeight: 800,
+      lineHeight: 1,
+      letterSpacing: 1,
       cursor: 'pointer',
       textTransform: 'uppercase',
     },

@@ -1,47 +1,38 @@
 import { Box, Chip } from '@mui/material';
 import { AdvancedMarker, CollisionBehavior } from '@vis.gl/react-google-maps';
 import { useMemo } from 'react';
-import { getContinentFillColor, getContinentStrokeColor } from '../../../mappers/geo/map-colors-mapper';
+import { getContinentPinFillColor, getContinentPinStrokeColor } from '../../../mappers/geo/map-colors-mapper';
+import type { MapPoint } from '../../../types/geo/MapPoint';
+import AppMapPinBase from '../app-map-pin-base';
 import type { ContinentMapPinProps } from './types';
 
-function ContinentMapPin(props: ContinentMapPinProps) {
-  const { continent, onClick } = props;
-
+function ContinentMapPin({ continent, onClick, onMouseEnter, onMouseLeave }: ContinentMapPinProps) {
   const { centerLat: lat, centerLng: lng } = continent;
-  const position = useMemo(() => ({ lat, lng }), [lat, lng]);
+  const position: MapPoint = useMemo(() => ({ lat, lng }), [lat, lng]);
 
   return (
     <AdvancedMarker
-      title={continent.name}
       position={position}
-      collisionBehavior={CollisionBehavior.OPTIONAL_AND_HIDES_LOWER_PRIORITY}
+      collisionBehavior={CollisionBehavior.REQUIRED}
       onClick={onClick}
+      onMouseEnter={onMouseEnter}
+      onMouseLeave={onMouseLeave}
     >
-      <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', cursor: 'pointer' }}>
+      <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
         <Chip
           label={continent.name}
-          color="primary"
           size="medium"
           variant="filled"
           sx={{
-            typography: 'mapPin1',
+            typography: 'mapPinContinent',
             boxShadow: 1,
-            border: 1.5,
-            borderColor: theme => getContinentStrokeColor(theme, continent.code),
-            backgroundColor: theme => getContinentFillColor(theme, continent.code),
+            border: 2,
+            backgroundColor: theme => getContinentPinFillColor(theme, continent.code),
+            borderColor: theme => getContinentPinStrokeColor(theme, continent.code),
+            color: theme => theme.palette.pin.continent.text,
           }}
         />
-        <Box
-          sx={{
-            width: 0,
-            height: 0,
-            mt: '-1px',
-            borderLeft: '6px solid transparent',
-            borderRight: '6px solid transparent',
-            borderTop: '8px solid',
-            borderTopColor: theme => getContinentStrokeColor(theme, continent.code),
-          }}
-        />
+        <AppMapPinBase variant="large" color={theme => getContinentPinStrokeColor(theme, continent.code)} />
       </Box>
     </AdvancedMarker>
   );
