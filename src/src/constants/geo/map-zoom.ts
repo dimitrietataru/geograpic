@@ -5,12 +5,12 @@ export const MapZoom = {
   administrative: {
     default: 3,
     min: 3,
-    max: 20,
+    max: 18,
     world: {
       max: 5,
     },
     continent: {
-      max: 8,
+      max: 10,
     },
   },
 };

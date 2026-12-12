@@ -1,5 +1,5 @@
 import { useMap } from '@vis.gl/react-google-maps';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { WORLD_BOUNDS } from '../../../../constants/geo/map-bounds';
 import { WORLD_CENTER } from '../../../../constants/geo/map-centers';
 import { MapZoom } from '../../../../constants/geo/map-zoom';
@@ -13,6 +13,7 @@ function MapCameraControl() {
   const map = useMap();
   const { filters } = useExploreFilters();
 
+  const previousMap = useRef<google.maps.Map | null>(null);
   const country = useAppSelector(getCountryByCodeSelector(filters.selectedCountry));
 
   useEffect(() => {
@@ -35,8 +36,12 @@ function MapCameraControl() {
         restriction: { latLngBounds: WORLD_BOUNDS, strictBounds: true },
       });
 
-      map.panTo(WORLD_CENTER);
-      map.setZoom(MapZoom.administrative.default);
+      if (map === previousMap.current) {
+        map.panTo(WORLD_CENTER);
+        map.setZoom(MapZoom.administrative.default);
+      } else {
+        map.moveCamera({ center: WORLD_CENTER, zoom: MapZoom.administrative.default });
+      }
     }
 
     if (filters.mapStyle === 'Administrative' && filters.mapType === 'Continent' && filters.selectedContinent) {
@@ -64,6 +69,8 @@ function MapCameraControl() {
       map.panTo(center);
       map.fitBounds(boundary, 64);
     }
+
+    previousMap.current = map;
   }, [map, filters.mapStyle, filters.mapType, filters.selectedContinent, country]);
 
   return null;
