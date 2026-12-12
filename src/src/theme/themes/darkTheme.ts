@@ -104,10 +104,10 @@ export const darkTheme: ThemeOptions = {
         text: grey[100],
       },
       capital: {
-        icon: grey[200],
-        border: grey[600],
+        icon: grey[100],
+        border: grey[500],
         text: grey[100],
-        textBorder: grey[800],
+        textBorder: darken(grey[800], 0.25),
       },
     },
   },

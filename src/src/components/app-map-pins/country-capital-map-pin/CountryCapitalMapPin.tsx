@@ -20,6 +20,7 @@ function CountryCapitalMapPin(props: CountryCapitalMapPinProps) {
   return (
     <AdvancedMarker
       position={position}
+      anchorTop="round(-50%, 1px)"
       collisionBehavior={appCollisionBehavior}
       zIndex={isHovered ? MapPriority.highlightedCapital : priority}
       onMouseEnter={() => setIsHovered(true)}

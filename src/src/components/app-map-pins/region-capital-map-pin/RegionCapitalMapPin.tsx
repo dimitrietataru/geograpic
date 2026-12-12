@@ -1,6 +1,6 @@
 import CircleIcon from '@mui/icons-material/Circle';
 import { Box, Typography } from '@mui/material';
-import { AdvancedMarker, CollisionBehavior } from '@vis.gl/react-google-maps';
+import { AdvancedMarker, AdvancedMarkerAnchorPoint, CollisionBehavior } from '@vis.gl/react-google-maps';
 import { useMemo, useState } from 'react';
 import { MapPriority } from '../../../constants/geo/map-priority';
 import type { RegionCapitalMapPinProps } from './types';
@@ -14,6 +14,7 @@ function RegionCapitalMapPin({ city, priority }: RegionCapitalMapPinProps) {
   return (
     <AdvancedMarker
       position={position}
+      anchorPoint={AdvancedMarkerAnchorPoint.CENTER}
       collisionBehavior={CollisionBehavior.REQUIRED}
       zIndex={isHovered ? MapPriority.highlightedRegionCapital : priority}
       onMouseEnter={() => setIsHovered(true)}

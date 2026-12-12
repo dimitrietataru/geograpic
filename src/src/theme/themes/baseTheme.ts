@@ -93,6 +93,7 @@ declare module '@mui/material/styles' {
     tableText2: React.CSSProperties;
     mapPinContinent: React.CSSProperties;
     mapPinCountry: React.CSSProperties;
+    mapPinCapital: React.CSSProperties;
     mapPin2: React.CSSProperties;
     mapPin3: React.CSSProperties;
   }
@@ -102,6 +103,7 @@ declare module '@mui/material/styles' {
     tableText2: React.CSSProperties;
     mapPinContinent: React.CSSProperties;
     mapPinCountry: React.CSSProperties;
+    mapPinCapital: React.CSSProperties;
     mapPin2: React.CSSProperties;
     mapPin3: React.CSSProperties;
   }
@@ -111,6 +113,9 @@ declare module '@mui/material/Typography' {
   interface TypographyPropsVariantOverrides {
     tableText1: true;
     tableText2: true;
+    mapPinContinent: true;
+    mapPinCountry: true;
+    mapPinCapital: true;
     mapPin1: true;
     mapPin2: true;
     mapPin3: true;
@@ -158,6 +163,12 @@ export const baseTheme: ThemeOptions = {
       letterSpacing: 0.25,
       cursor: 'pointer',
     },
+    mapPinCapital: {
+      fontSize: '0.875rem',
+      fontWeight: 600,
+      lineHeight: 1.25,
+      letterSpacing: 0.5,
+    },
     mapPin2: {
       fontSize: '0.75rem',
       fontWeight: 500,
@@ -171,7 +182,6 @@ export const baseTheme: ThemeOptions = {
       fontWeight: 600,
       lineHeight: 1,
       letterSpacing: 1.5,
-      cursor: 'pointer',
       textTransform: 'none',
     },
     button: {

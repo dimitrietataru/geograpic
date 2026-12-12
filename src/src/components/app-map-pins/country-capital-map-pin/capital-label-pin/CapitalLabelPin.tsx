@@ -1,11 +1,12 @@
 import { Box, Typography } from '@mui/material';
+import AppMapPinBase from '../../app-map-pin-base';
 import type { CapitalLabelPinProps } from './types';
 
 function CapitalLabelPin({ city, labelType, isHighlighted }: CapitalLabelPinProps) {
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', cursor: 'pointer' }}>
+    <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
       <Typography
-        variant="mapPin3"
+        variant="mapPinCapital"
         sx={{
           color: theme => theme.palette.pin.capital.text,
           WebkitTextStroke: theme => `4px ${theme.palette.pin.capital.textBorder}`,
@@ -14,19 +15,7 @@ function CapitalLabelPin({ city, labelType, isHighlighted }: CapitalLabelPinProp
       >
         {isHighlighted || labelType !== 'Code' ? city.name : city.code.slice(2)}
       </Typography>
-      {isHighlighted && (
-        <Box
-          sx={{
-            width: 0,
-            height: 0,
-            marginTop: '-1px',
-            borderLeft: '4px solid transparent',
-            borderRight: '4px solid transparent',
-            borderTop: '6px solid',
-            borderTopColor: theme => theme.palette.pin.capital.text,
-          }}
-        />
-      )}
+      {isHighlighted && <AppMapPinBase variant="small" color={theme => theme.palette.pin.capital.text} />}
     </Box>
   );
 }
