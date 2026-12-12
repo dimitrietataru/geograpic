@@ -1,10 +1,11 @@
 import { blue, cyan, green, indigo, purple, teal } from '@mui/material/colors';
 import type { CountryColors } from '../../types';
+import { darken } from '@mui/material';
 
-const AF_FILL_1 = green[500];
-const AF_FILL_2 = green[600];
-const AF_FILL_3 = green[700];
-const AF_FILL_4 = green[800];
+const AF_FILL_1 = darken(green[500], 0.25);
+const AF_FILL_2 = darken(green[600], 0.25);
+const AF_FILL_3 = darken(green[700], 0.25);
+const AF_FILL_4 = darken(green[800], 0.25);
 
 export const AfricaColors = {
   ao: { fillColor: AF_FILL_2 },
@@ -63,10 +64,10 @@ export const AfricaColors = {
   zw: { fillColor: AF_FILL_4 },
 } satisfies CountryColors;
 
-const AS_FILL_1 = cyan[500];
-const AS_FILL_2 = cyan[600];
-const AS_FILL_3 = cyan[700];
-const AS_FILL_4 = cyan[800];
+const AS_FILL_1 = darken(cyan[500], 0.25);
+const AS_FILL_2 = darken(cyan[600], 0.25);
+const AS_FILL_3 = darken(cyan[700], 0.25);
+const AS_FILL_4 = darken(cyan[800], 0.25);
 
 export const AsiaColors = {
   ae: { fillColor: AS_FILL_1 },
@@ -119,10 +120,10 @@ export const AsiaColors = {
   ye: { fillColor: AS_FILL_1 },
 } satisfies CountryColors;
 
-const EU_FILL_1 = blue[500];
-const EU_FILL_2 = blue[600];
-const EU_FILL_3 = blue[700];
-const EU_FILL_4 = blue[800];
+const EU_FILL_1 = darken(blue[500], 0.2);
+const EU_FILL_2 = darken(blue[600], 0.2);
+const EU_FILL_3 = darken(blue[700], 0.2);
+const EU_FILL_4 = darken(blue[800], 0.2);
 
 export const EuropeColors = {
   ad: { fillColor: EU_FILL_2 },
@@ -172,10 +173,10 @@ export const EuropeColors = {
   xk: { fillColor: EU_FILL_1 },
 } satisfies CountryColors;
 
-const OC_FILL_1 = teal[300];
-const OC_FILL_2 = teal[400];
-const OC_FILL_3 = teal[500];
-const OC_FILL_4 = teal[600];
+const OC_FILL_1 = darken(teal[300], 0.1);
+const OC_FILL_2 = darken(teal[400], 0.1);
+const OC_FILL_3 = darken(teal[500], 0.1);
+const OC_FILL_4 = darken(teal[600], 0.1);
 
 export const OceaniaColors = {
   au: { fillColor: OC_FILL_3 },
@@ -194,10 +195,10 @@ export const OceaniaColors = {
   ws: { fillColor: OC_FILL_1 },
 } satisfies CountryColors;
 
-const NA_FILL_1 = purple[300];
-const NA_FILL_2 = purple[400];
-const NA_FILL_3 = purple[500];
-const NA_FILL_4 = purple[600];
+const NA_FILL_1 = darken(purple[300], 0.2);
+const NA_FILL_2 = darken(purple[400], 0.2);
+const NA_FILL_3 = darken(purple[500], 0.2);
+const NA_FILL_4 = darken(purple[600], 0.2);
 
 export const NorthAmericaColors = {
   ag: { fillColor: NA_FILL_1 },
@@ -225,10 +226,10 @@ export const NorthAmericaColors = {
   vc: { fillColor: NA_FILL_1 },
 } satisfies CountryColors;
 
-const SA_FILL_1 = indigo[300];
-const SA_FILL_2 = indigo[400];
-const SA_FILL_3 = indigo[500];
-const SA_FILL_4 = indigo[600];
+const SA_FILL_1 = darken(indigo[300], 0.2);
+const SA_FILL_2 = darken(indigo[400], 0.2);
+const SA_FILL_3 = darken(indigo[500], 0.2);
+const SA_FILL_4 = darken(indigo[600], 0.2);
 
 export const SouthAmericaColors = {
   ar: { fillColor: SA_FILL_2 },

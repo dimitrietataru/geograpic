@@ -84,7 +84,7 @@ export const darkTheme: ThemeOptions = {
       country: {
         base: {
           fillColor: '',
-          strokeColor: grey[900],
+          strokeColor: darken(grey[100], 0.4),
         },
         ...AfricaColors,
         ...AsiaColors,
@@ -100,7 +100,7 @@ export const darkTheme: ThemeOptions = {
       },
       country: {
         background: grey[900],
-        border: grey[700],
+        border: darken(grey[100], 0.8),
         text: grey[100],
       },
       capital: {

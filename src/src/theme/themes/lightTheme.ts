@@ -90,11 +90,11 @@ export const lightTheme: ThemeOptions = {
     },
     pin: {
       continent: {
-        text: grey[800],
+        text: grey[900],
       },
       country: {
-        background: grey[50],
-        border: grey[400],
+        background: grey[100],
+        border: grey[900],
         text: grey[900],
       },
       capital: {

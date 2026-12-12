@@ -92,6 +92,7 @@ declare module '@mui/material/styles' {
     tableText1: React.CSSProperties;
     tableText2: React.CSSProperties;
     mapPinContinent: React.CSSProperties;
+    mapPinCountry: React.CSSProperties;
     mapPin2: React.CSSProperties;
     mapPin3: React.CSSProperties;
   }
@@ -100,6 +101,7 @@ declare module '@mui/material/styles' {
     tableText1: React.CSSProperties;
     tableText2: React.CSSProperties;
     mapPinContinent: React.CSSProperties;
+    mapPinCountry: React.CSSProperties;
     mapPin2: React.CSSProperties;
     mapPin3: React.CSSProperties;
   }
@@ -144,10 +146,17 @@ export const baseTheme: ThemeOptions = {
     mapPinContinent: {
       fontSize: '1rem',
       fontWeight: 800,
-      lineHeight: 1,
+      lineHeight: 1.25,
       letterSpacing: 1,
       cursor: 'pointer',
       textTransform: 'uppercase',
+    },
+    mapPinCountry: {
+      fontSize: '0.75rem',
+      fontWeight: 500,
+      lineHeight: 1.25,
+      letterSpacing: 0.25,
+      cursor: 'pointer',
     },
     mapPin2: {
       fontSize: '0.75rem',
