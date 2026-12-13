@@ -17,6 +17,7 @@ import { CityTypes } from '../../../../../types/enums/CityTypes';
 
 function LayerCountryRegions({ country }: { country: Country }) {
   const map = useMap();
+  const { filters } = useExploreFilters();
   const { theme } = useAppTheme();
 
   const regions = useAppArgsSelector(getRegionsByCountryIdSelector, country.id);
@@ -53,7 +54,14 @@ function LayerCountryRegions({ country }: { country: Country }) {
   return (
     <>
       {regionsByPriority.map((region, index) => (
-        <RegionMapPin key={region.id} region={region} priority={MapPriority.region + index} />
+        <RegionMapPin
+          key={region.id}
+          region={region}
+          priority={MapPriority.region + index}
+          pinDisplay={filters.regionPinDisplay}
+          pinLabel={filters.regionPinLabel}
+          pinOverlap={filters.regionPinOverlap}
+        />
       ))}
     </>
   );
@@ -82,7 +90,16 @@ function LayerCountryCities({ country }: { country: Country }) {
         }
 
         if ((city.type & CityTypes.RegionCapital) !== 0) {
-          return <RegionCapitalMapPin key={city.id} city={city} priority={MapPriority.regionCapital + index} />;
+          return (
+            <RegionCapitalMapPin
+              key={city.id}
+              city={city}
+              priority={MapPriority.regionCapital + index}
+              pinDisplay={filters.regionCapitalPinDisplay}
+              pinLabel={filters.regionCapitalPinLabel}
+              pinOverlap={filters.regionCapitalPinOverlap}
+            />
+          );
         }
 
         return null;

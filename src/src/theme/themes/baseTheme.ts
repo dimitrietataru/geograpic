@@ -94,6 +94,8 @@ declare module '@mui/material/styles' {
     mapPinContinent: React.CSSProperties;
     mapPinCountry: React.CSSProperties;
     mapPinCapital: React.CSSProperties;
+    mapPinRegion: React.CSSProperties;
+    mapPinRegionCapital: React.CSSProperties;
     mapPin2: React.CSSProperties;
     mapPin3: React.CSSProperties;
   }
@@ -104,6 +106,8 @@ declare module '@mui/material/styles' {
     mapPinContinent: React.CSSProperties;
     mapPinCountry: React.CSSProperties;
     mapPinCapital: React.CSSProperties;
+    mapPinRegion: React.CSSProperties;
+    mapPinRegionCapital: React.CSSProperties;
     mapPin2: React.CSSProperties;
     mapPin3: React.CSSProperties;
   }
@@ -116,6 +120,8 @@ declare module '@mui/material/Typography' {
     mapPinContinent: true;
     mapPinCountry: true;
     mapPinCapital: true;
+    mapPinRegion: true;
+    mapPinRegionCapital: true;
     mapPin1: true;
     mapPin2: true;
     mapPin3: true;
@@ -166,6 +172,19 @@ export const baseTheme: ThemeOptions = {
     mapPinCapital: {
       fontSize: '0.875rem',
       fontWeight: 600,
+      lineHeight: 1.25,
+      letterSpacing: 0.5,
+    },
+    mapPinRegion: {
+      fontSize: '0.75rem',
+      fontWeight: 600,
+      lineHeight: 1.25,
+      letterSpacing: 0.25,
+      cursor: 'pointer',
+    },
+    mapPinRegionCapital: {
+      fontSize: '0.75rem',
+      fontWeight: 400,
       lineHeight: 1.25,
       letterSpacing: 0.5,
     },

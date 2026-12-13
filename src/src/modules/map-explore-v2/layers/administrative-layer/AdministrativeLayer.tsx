@@ -20,7 +20,7 @@ function AdministrativeLayer() {
       {filters.mapType === 'Country' && <LayerCountry />}
 
       {filters.mapType === 'Continent' && <MapPinContinentControl position={ControlPosition.TOP_RIGHT} />}
-      {filters.mapType === 'Country' && <MapPinCountryControl />}
+      {filters.mapType === 'Country' && <MapPinCountryControl position={ControlPosition.TOP_RIGHT} />}
 
       <MapDebugControl position={ControlPosition.RIGHT_BOTTOM} />
       {filters.debug && <MapCursorPositionControl position={ControlPosition.BOTTOM_LEFT} />}

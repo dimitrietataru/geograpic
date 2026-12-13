@@ -14,6 +14,8 @@ const en = {
       title: {
         country: 'Country Pin',
         capital: 'Capital Pin',
+        region: 'Region Pin',
+        regionCapital: 'Region Capital Pin',
       },
       subtitle: {
         display: 'Display',

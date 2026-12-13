@@ -14,6 +14,8 @@ const en = {
       title: {
         country: 'Pin țară',
         capital: 'Pin capitală',
+        region: 'Pin regiune',
+        regionCapital: 'Pin capitală regională',
       },
       subtitle: {
         display: 'Afișare',

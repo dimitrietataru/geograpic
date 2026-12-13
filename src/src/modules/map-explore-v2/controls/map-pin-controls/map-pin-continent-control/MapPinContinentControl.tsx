@@ -79,6 +79,7 @@ function MapPinContinentControl({ position }: MapPinControlProps) {
           >
             <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.5 }}>
               <Typography variant="subtitle2">{t('map.pin.title.country')}</Typography>
+
               <Typography variant="caption" color="text.secondary">
                 {t('map.pin.subtitle.display')}
               </Typography>
@@ -138,6 +139,7 @@ function MapPinContinentControl({ position }: MapPinControlProps) {
 
             <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.5 }}>
               <Typography variant="subtitle2">{t('map.pin.title.capital')}</Typography>
+
               <Typography variant="caption" color="text.secondary">
                 {t('map.pin.subtitle.display')}
               </Typography>
