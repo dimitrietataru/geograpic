@@ -1,6 +1,6 @@
 import type { MapStyle } from './geo/MapStyle';
 import type { MapType } from './geo/MapType';
-import type { PinDisplay } from './geo/PinDisplay';
+import type { CapitalPinDisplay, CountryPinDisplay } from './geo/PinDisplay';
 import type { PinLabel } from './geo/PinLabel';
 import type { PinOverlap } from './geo/PinOverlap';
 
@@ -12,10 +12,10 @@ export interface ExploreQuery {
   selectedCountry?: string;
   debug?: boolean;
 
-  countryPinDisplay?: PinDisplay;
+  countryPinDisplay?: CountryPinDisplay;
   countryPinLabel?: PinLabel;
   countryPinOverlap?: PinOverlap;
-  capitalPinDisplay?: PinDisplay;
+  capitalPinDisplay?: CapitalPinDisplay;
   capitalPinLabel?: PinLabel;
   capitalPinOverlap?: PinOverlap;
 }

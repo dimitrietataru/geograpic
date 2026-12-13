@@ -36,7 +36,7 @@ function CountryMapPin(props: CountryMapPinProps) {
         {pinDisplay === 'Label' && (
           <CountryLabelPin country={country} labelType={pinLabel} isHighlighted={isHighlighted} />
         )}
-        {pinDisplay === 'Mixt' && (
+        {pinDisplay === 'Mixed' && (
           <CountryMixedPin country={country} labelType={pinLabel} isHighlighted={isHighlighted} />
         )}
       </AdvancedMarker>

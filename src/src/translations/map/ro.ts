@@ -23,7 +23,7 @@ const en = {
       display: {
         icon: 'Icon',
         label: 'Text',
-        mixt: 'Ambele',
+        mixed: 'Ambele',
       },
       label: {
         code: 'Cod',

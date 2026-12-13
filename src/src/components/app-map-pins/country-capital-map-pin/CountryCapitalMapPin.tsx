@@ -2,7 +2,6 @@ import { AdvancedMarker, CollisionBehavior } from '@vis.gl/react-google-maps';
 import { useMemo, useState } from 'react';
 import { MapPriority } from '../../../constants/geo/map-priority';
 import CapitalIconPin from './capital-icon-pin';
-import CapitalLabelPin from './capital-label-pin';
 import CapitalMixedPin from './capital-mixed-pin';
 import type { CountryCapitalMapPinProps } from './types';
 
@@ -27,8 +26,7 @@ function CountryCapitalMapPin(props: CountryCapitalMapPinProps) {
       onMouseLeave={() => setIsHovered(false)}
     >
       {pinDisplay === 'Icon' && <CapitalIconPin city={city} isHighlighted={isHovered} />}
-      {pinDisplay === 'Label' && <CapitalLabelPin city={city} labelType={pinLabel} isHighlighted={isHovered} />}
-      {pinDisplay === 'Mixt' && <CapitalMixedPin city={city} labelType={pinLabel} isHighlighted={isHovered} />}
+      {pinDisplay === 'Mixed' && <CapitalMixedPin city={city} labelType={pinLabel} isHighlighted={isHovered} />}
     </AdvancedMarker>
   );
 }
