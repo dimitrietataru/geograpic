@@ -3,6 +3,7 @@ import { type TypedUseSelectorHook, useDispatch, useSelector } from 'react-redux
 import citySlice from './slices/city-slice';
 import continentSlice from './slices/continent-slice';
 import countrySlice from './slices/country-slice';
+import placeSlice from './slices/place-slice';
 import regionSlice from './slices/region-slice';
 
 export type RootState = ReturnType<typeof store.getState>;
@@ -20,6 +21,7 @@ const appReducer = combineReducers({
   countries: countrySlice,
   cities: citySlice,
   regions: regionSlice,
+  places: placeSlice,
 });
 
 const store = configureStore({

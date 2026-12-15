@@ -18,6 +18,7 @@ import MapBreadcrumbs from '../map-explore/map-breadcrumbs';
 import MapCameraControl from './controls/map-camera-control';
 import MapStyleControl from './controls/map-style-control';
 import AdministrativeLayer from './layers/administrative-layer';
+import TravelLayer from './layers/travel-layer';
 
 function MapExplore() {
   const { filters } = useExploreFilters();
@@ -65,6 +66,7 @@ function MapExplore() {
         <MapStyleControl position={ControlPosition.LEFT_BOTTOM} />
         <MapCameraControl />
         {filters.mapStyle === 'Administrative' && <AdministrativeLayer />}
+        {filters.mapStyle === 'Travel' && <TravelLayer />}
       </AppMap>
     </Box>
   );

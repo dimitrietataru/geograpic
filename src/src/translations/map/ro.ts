@@ -6,8 +6,9 @@ const en = {
       country: 'Țară',
     },
     style: {
-      default: 'Google',
       administrative: 'Administrative',
+      default: 'Google',
+      travel: 'Travel',
     },
     pin: {
       settings: 'Setări pini',

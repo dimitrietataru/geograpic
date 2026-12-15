@@ -6,8 +6,9 @@ const en = {
       country: 'Country',
     },
     style: {
-      default: 'Google',
       administrative: 'Administrative',
+      default: 'Google',
+      travel: 'Travel',
     },
     pin: {
       settings: 'Pin settings',

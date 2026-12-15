@@ -1,1 +1,1 @@
-export type MapStyle = 'Default' | 'Administrative';
+export type MapStyle = 'Default' | 'Administrative' | 'Travel';
