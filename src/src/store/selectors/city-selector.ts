@@ -1,7 +1,7 @@
 import { createSelector } from '@reduxjs/toolkit';
+import type { RootState } from '..';
 import { CityTypes } from '../../types/enums/CityTypes';
 import cityAdapter from '../adapters/city-adapter';
-import type { RootState } from '..';
 import { getCountriesByContinentIdSelector } from './country-selector';
 
 const cityState = (state: RootState) => state.cities;
@@ -33,4 +33,10 @@ export const getCapitalsByCountryIdSelector = createSelector(
       .filter(c => (c.type & (CityTypes.Capital | CityTypes.RegionCapital)) !== 0)
       .filter(c => c.countryId === countryId)
       .filter(c => !(c.pointLat === 0 && c.pointLng === 0)),
+);
+
+export const getCitiesByCountryIdSelector = createSelector(
+  [getCitiesSelector, (_: RootState, countryId: number) => countryId],
+  (cities, countryId) =>
+    cities.filter(c => c.countryId === countryId).filter(c => !(c.pointLat === 0 && c.pointLng === 0)),
 );

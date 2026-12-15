@@ -1,12 +1,47 @@
+import { Box } from '@mui/material';
 import { AdvancedMarker, AdvancedMarkerAnchorPoint, useMap } from '@vis.gl/react-google-maps';
 import { useEffect } from 'react';
 import { useExploreFilters } from '../../../../../hooks/filters/useExploreFilters';
 import { getContinentStrokeColor } from '../../../../../mappers/geo/map-colors-mapper';
-import { useAppSelector } from '../../../../../store';
+import { useAppArgsSelector, useAppSelector } from '../../../../../store';
+import { getCitiesByCountryIdSelector } from '../../../../../store/selectors/city-selector';
 import { getContinentByCodeSelector } from '../../../../../store/selectors/continent-selector';
 import { getCountryByCodeSelector } from '../../../../../store/selectors/country-selector';
 import { useAppTheme } from '../../../../../theme/hooks/useAppTheme';
-import { Box } from '@mui/material';
+import type { Country } from '../../../../../types/country';
+
+function LayerCountryDebugRanges({ country, color }: { country: Country; color: string }) {
+  const map = useMap();
+  const cities = useAppArgsSelector(getCitiesByCountryIdSelector, country.id);
+  console.log('cities', cities);
+
+  useEffect(() => {
+    if (!map) {
+      return;
+    }
+
+    const circles = cities.map(
+      city =>
+        new google.maps.Circle({
+          map,
+          center: { lat: city.pointLat, lng: city.pointLng },
+          radius: 50000,
+          clickable: false,
+          strokeColor: color,
+          strokeOpacity: 1,
+          strokeWeight: 2,
+          fillColor: color,
+          fillOpacity: 0.5,
+        }),
+    );
+
+    return () => {
+      circles.forEach(circle => circle.setMap(null));
+    };
+  }, [map, cities, color]);
+
+  return null;
+}
 
 function LayerCountryDebug() {
   const map = useMap();
@@ -63,22 +98,25 @@ function LayerCountryDebug() {
   }
 
   return (
-    <AdvancedMarker
-      position={{ lat: country.centerLat, lng: country.centerLng }}
-      anchorPoint={AdvancedMarkerAnchorPoint.CENTER}
-      clickable={false}
-    >
-      <Box
-        sx={{
-          width: 12,
-          height: 12,
-          borderRadius: '50%',
-          border: 2,
-          borderColor: 'common.white',
-          backgroundColor: getContinentStrokeColor(theme, continent.code),
-        }}
-      />
-    </AdvancedMarker>
+    <>
+      <LayerCountryDebugRanges country={country} color={getContinentStrokeColor(theme, continent.code)} />
+      <AdvancedMarker
+        position={{ lat: country.centerLat, lng: country.centerLng }}
+        anchorPoint={AdvancedMarkerAnchorPoint.CENTER}
+        clickable={false}
+      >
+        <Box
+          sx={{
+            width: 12,
+            height: 12,
+            borderRadius: '50%',
+            border: 2,
+            borderColor: 'common.white',
+            backgroundColor: getContinentStrokeColor(theme, continent.code),
+          }}
+        />
+      </AdvancedMarker>
+    </>
   );
 }
 
