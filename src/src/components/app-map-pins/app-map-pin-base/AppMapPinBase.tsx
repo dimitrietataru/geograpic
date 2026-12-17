@@ -30,6 +30,18 @@ function AppMapPinBase(props: AppMapPinBaseProps) {
           }}
         />
       )}
+      {props.variant === 'round' && (
+        <Box
+          sx={{
+            width: 16,
+            height: 16,
+            mt: '-12px',
+            transform: 'rotate(45deg)',
+            borderBottomRightRadius: '4px',
+            backgroundColor: props.color,
+          }}
+        />
+      )}
     </>
   );
 }

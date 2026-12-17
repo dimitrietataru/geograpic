@@ -29,6 +29,14 @@ function MapCameraControl() {
       });
     }
 
+    if (filters.mapStyle === 'Travel') {
+      map.setOptions({
+        minZoom: MapZoom.min,
+        maxZoom: MapZoom.max,
+        restriction: { latLngBounds: WORLD_BOUNDS, strictBounds: true },
+      });
+    }
+
     if (filters.mapStyle === 'Administrative' && filters.mapType === 'World') {
       map.setOptions({
         minZoom: MapZoom.administrative.min,

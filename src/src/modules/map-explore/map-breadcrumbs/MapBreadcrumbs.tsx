@@ -17,6 +17,10 @@ function MapBreadcrumbs() {
   const handleGlobalClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
 
+    if (filters.mapStyle !== 'Administrative') {
+      return;
+    }
+
     setFilters({
       mapStyle: 'Administrative',
       mapType: 'World',
@@ -28,7 +32,7 @@ function MapBreadcrumbs() {
   const handleContinentClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
 
-    if (!filters.selectedContinent) {
+    if (filters.mapStyle !== 'Administrative' || !filters.selectedContinent) {
       return;
     }
 
@@ -40,23 +44,27 @@ function MapBreadcrumbs() {
     });
   };
 
-  //   const handleCountryClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
-  //     event.preventDefault();
+  const handleCountryClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault();
 
-  //     if (!filters.selectedContinent || !filters.selectedCountry) {
-  //       return;
-  //     }
+    if (filters.mapStyle !== 'Administrative' || !filters.selectedContinent || !filters.selectedCountry) {
+      return;
+    }
 
-  //     setFilters({
-  //       mapType: 'Country',
-  //       selectedContinent: filters.selectedContinent,
-  //       selectedCountry: filters.selectedCountry,
-  //     });
-  //   };
+    setFilters(
+      {
+        mapStyle: 'Administrative',
+        mapType: 'Country',
+        selectedContinent: filters.selectedContinent,
+        selectedCountry: filters.selectedCountry,
+      },
+      { replace: true },
+    );
+  };
 
   return (
     <Breadcrumbs aria-label="map navigation">
-      {filters.mapType === 'World' && (
+      {filters.mapStyle === 'Administrative' && filters.mapType === 'World' && (
         <Box sx={{ display: 'flex', flexDirection: 'row', gap: 0.5 }}>
           <ExploreIcon />
           <Typography color="text.primary" aria-current="page">
@@ -64,7 +72,7 @@ function MapBreadcrumbs() {
           </Typography>
         </Box>
       )}
-      {filters.mapType !== 'World' && (
+      {filters.mapStyle === 'Administrative' && filters.mapType !== 'World' && (
         <Link href="#" underline="hover" onClick={handleGlobalClick}>
           <Box sx={{ display: 'flex', flexDirection: 'row', gap: 0.5 }}>
             <ExploreIcon />
@@ -75,7 +83,7 @@ function MapBreadcrumbs() {
         </Link>
       )}
 
-      {filters.mapType === 'Continent' && (
+      {filters.mapStyle === 'Administrative' && filters.mapType === 'Continent' && (
         <Box sx={{ display: 'flex', flexDirection: 'row', gap: 0.5 }}>
           <PublicIcon />
           <Typography color="text.primary" aria-current="page">
@@ -84,7 +92,7 @@ function MapBreadcrumbs() {
         </Box>
       )}
 
-      {filters.mapType === 'Country' && (
+      {filters.mapStyle === 'Administrative' && filters.mapType === 'Country' && (
         <Link href="#" underline="hover" onClick={handleContinentClick}>
           <Box sx={{ display: 'flex', flexDirection: 'row', gap: 0.5 }}>
             <PublicIcon />
@@ -95,13 +103,15 @@ function MapBreadcrumbs() {
         </Link>
       )}
 
-      {filters.mapType === 'Country' && (
-        <Box sx={{ display: 'flex', flexDirection: 'row', gap: 0.5 }}>
-          <FlagIcon />
-          <Typography color="text.primary" aria-current="page">
-            {country?.name ?? t('map.navigation.country')}
-          </Typography>
-        </Box>
+      {filters.mapStyle === 'Administrative' && filters.mapType === 'Country' && (
+        <Link href="#" underline="hover" onClick={handleCountryClick}>
+          <Box sx={{ display: 'flex', flexDirection: 'row', gap: 0.5 }}>
+            <FlagIcon />
+            <Typography color="text.primary" aria-current="page">
+              {country?.name ?? t('map.navigation.country')}
+            </Typography>
+          </Box>
+        </Link>
       )}
     </Breadcrumbs>
   );

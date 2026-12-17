@@ -13,7 +13,6 @@ import type { Country } from '../../../../../types/country';
 function LayerCountryDebugRanges({ country, color }: { country: Country; color: string }) {
   const map = useMap();
   const cities = useAppArgsSelector(getCitiesByCountryIdSelector, country.id);
-  console.log('cities', cities);
 
   useEffect(() => {
     if (!map) {

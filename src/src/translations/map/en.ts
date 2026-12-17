@@ -10,6 +10,9 @@ const en = {
       default: 'Google',
       travel: 'Travel',
     },
+    travel: {
+      searchArea: 'Search this area',
+    },
     pin: {
       settings: 'Pin settings',
       title: {
@@ -17,6 +20,7 @@ const en = {
         capital: 'Capital Pin',
         region: 'Region Pin',
         regionCapital: 'Region Capital Pin',
+        place: 'Place Pin',
       },
       subtitle: {
         display: 'Display',
@@ -33,6 +37,7 @@ const en = {
         name: 'Name',
       },
       overlap: {
+        smart: 'Smart',
         always: 'Always',
         priority: 'Priority',
       },

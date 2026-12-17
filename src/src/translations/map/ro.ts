@@ -10,6 +10,9 @@ const en = {
       default: 'Google',
       travel: 'Travel',
     },
+    travel: {
+      searchArea: 'Caută în această zonă',
+    },
     pin: {
       settings: 'Setări pini',
       title: {
@@ -17,6 +20,7 @@ const en = {
         capital: 'Pin capitală',
         region: 'Pin regiune',
         regionCapital: 'Pin capitală regională',
+        place: 'Pin locație',
       },
       subtitle: {
         display: 'Afișare',
@@ -33,6 +37,7 @@ const en = {
         name: 'Nume',
       },
       overlap: {
+        smart: 'Inteligent',
         always: 'Mereu',
         priority: 'Prioritate',
       },
