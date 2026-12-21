@@ -12,6 +12,7 @@ const en = {
     },
     travel: {
       searchArea: 'Caută în această zonă',
+      autoSearch: 'Auto',
     },
     pin: {
       settings: 'Setări pini',

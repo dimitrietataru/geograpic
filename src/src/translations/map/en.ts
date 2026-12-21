@@ -12,6 +12,7 @@ const en = {
     },
     travel: {
       searchArea: 'Search this area',
+      autoSearch: 'Auto',
     },
     pin: {
       settings: 'Pin settings',
