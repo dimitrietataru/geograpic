@@ -1,3 +1,4 @@
+import type { PlaceFeature } from './enums/PlaceFeature';
 import type { MapStyle } from './geo/MapStyle';
 import type { MapType } from './geo/MapType';
 import type { CapitalPinDisplay, CountryPinDisplay, RegionCapitalDisplay, RegionPinDispay } from './geo/PinDisplay';
@@ -27,4 +28,5 @@ export interface ExploreQuery {
   regionCapitalPinOverlap?: PinOverlap;
 
   travelPinOverlap?: TravelPinOverlap;
+  travelFeature?: PlaceFeature;
 }

@@ -13,6 +13,14 @@ const en = {
     travel: {
       searchArea: 'Search this area',
       autoSearch: 'Auto',
+      filter: {
+        title: 'Place Filters',
+        feature: 'Feature',
+        landmark: 'Landmark',
+        unesco: 'UNESCO',
+        peak: 'Peak',
+        nationalPark: 'National Park',
+      },
     },
     pin: {
       settings: 'Pin settings',

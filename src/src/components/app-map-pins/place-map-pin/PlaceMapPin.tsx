@@ -13,7 +13,11 @@ function PlaceMapPin({ place, priority, pinOverlap }: PlaceMapPinProps) {
   const [isHovered, setIsHovered] = useState(false);
 
   const appCollisionBehavior =
-    pinOverlap === 'Priority' ? CollisionBehavior.OPTIONAL_AND_HIDES_LOWER_PRIORITY : CollisionBehavior.REQUIRED;
+    pinOverlap === 'Priority'
+      ? CollisionBehavior.OPTIONAL_AND_HIDES_LOWER_PRIORITY
+      : pinOverlap === 'Smart'
+        ? CollisionBehavior.REQUIRED_AND_HIDES_OPTIONAL
+        : CollisionBehavior.REQUIRED;
 
   return (
     <AdvancedMarker

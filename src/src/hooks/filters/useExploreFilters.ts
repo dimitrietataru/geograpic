@@ -1,6 +1,8 @@
+import toNumber from 'lodash/toNumber';
 import toString from 'lodash/toString';
 import { useCallback, useMemo } from 'react';
 import { useSearchParams } from 'react-router';
+import { PlaceFeature } from '../../types/enums/PlaceFeature';
 import type { ExploreQuery } from '../../types/explore';
 import type { MapStyle } from '../../types/geo/MapStyle';
 import type { MapType } from '../../types/geo/MapType';
@@ -28,6 +30,7 @@ const DEFAULT_REGION_CAPITAL_PIN_DISPLAY = 'Mixed';
 const DEFAULT_REGION_CAPITAL_PIN_LABEL = 'Code';
 const DEFAULT_REGION_CAPITAL_PIN_OVERLAP = 'Always';
 const DEFAULT_TRAVEL_PIN_OVERLAP = 'Smart';
+const DEFAULT_FEATURE = PlaceFeature.None;
 
 export function useExploreFilters() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -55,6 +58,7 @@ export function useExploreFilters() {
     const regionCapitalPinOverlap = (searchParams.get('rCapitalPinOverlap') ??
       DEFAULT_REGION_CAPITAL_PIN_OVERLAP) as PinOverlap;
     const travelPinOverlap = (searchParams.get('travelPinOverlap') ?? DEFAULT_TRAVEL_PIN_OVERLAP) as TravelPinOverlap;
+    const travelFeature = toNumber(searchParams.get('feature') ?? DEFAULT_FEATURE);
     const debug = searchParams.get('debug') === 'true';
 
     return {
@@ -75,6 +79,7 @@ export function useExploreFilters() {
       regionCapitalPinLabel,
       regionCapitalPinOverlap,
       travelPinOverlap,
+      travelFeature,
       debug,
     };
   }, [searchParams]);
@@ -90,6 +95,7 @@ export function useExploreFilters() {
             next.delete('type');
             next.delete('continent');
             next.delete('country');
+            next.delete('feature');
 
             return next;
           }
@@ -243,8 +249,17 @@ export function useExploreFilters() {
                 next.delete('travelPinOverlap');
               }
             }
+
+            if (updates.travelFeature !== undefined) {
+              if (updates.travelFeature !== DEFAULT_FEATURE) {
+                next.set('feature', toString(updates.travelFeature));
+              } else {
+                next.delete('feature');
+              }
+            }
           } else {
             next.delete('travelPinOverlap');
+            next.delete('feature');
           }
 
           if (updates.debug !== undefined) {

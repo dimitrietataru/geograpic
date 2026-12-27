@@ -13,6 +13,14 @@ const en = {
     travel: {
       searchArea: 'Caută în această zonă',
       autoSearch: 'Auto',
+      filter: {
+        title: 'Filtre locații',
+        feature: 'Caracteristică',
+        landmark: 'Obiectiv turistic',
+        unesco: 'UNESCO',
+        peak: 'Vârf',
+        nationalPark: 'Parc național',
+      },
     },
     pin: {
       settings: 'Setări pini',
